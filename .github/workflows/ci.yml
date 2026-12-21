@@ -1,0 +1,68 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpp-dotnet:
+    name: C++ and .NET
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and test x64 TSF DLL
+        run: ./tools/build-native.ps1 -Architecture x64 -Check
+      - name: Build and test x86 TSF DLL
+        run: ./tools/build-native.ps1 -Architecture x86 -Check
+      - name: Test .NET desktop code
+        run: dotnet run --project tools/checks --configuration Release --no-launch-profile
+      - name: Build the desktop panel
+        run: dotnet publish src/Desktop --configuration Release --output out/desktop
+
+  rust:
+    name: Rust
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: '1.92.0'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Set up Rust for Windows x64 and x86
+        run: rustup toolchain install 1.92.0 --profile minimal --component rustfmt --target i686-pc-windows-msvc
+      - name: Check Rust formatting
+        working-directory: rust
+        run: cargo fmt --all --check
+      - name: Build the desktop panel and both TSF DLLs
+        run: ./rust/build.ps1
+      - name: Test Rust workspace on x64
+        working-directory: rust
+        run: cargo test --release --locked --workspace --target x86_64-pc-windows-msvc
+      - name: Test the Rust TSF DLL on x86
+        working-directory: rust
+        run: cargo test --release --locked -p yy-ime-rust --target i686-pc-windows-msvc

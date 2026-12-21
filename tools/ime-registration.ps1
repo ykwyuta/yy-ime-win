@@ -1,5 +1,5 @@
 #Requires -RunAsAdministrator
-param([Parameter(Mandatory)][ValidateSet('Install', 'Uninstall')][string]$Action)
+param([Parameter(Mandatory)][ValidateSet('Install', 'Uninstall')][string]$Action, [switch]$Rust)
 
 $ErrorActionPreference = 'Stop'
 if (-not [Environment]::Is64BitProcess -or
@@ -7,15 +7,19 @@ if (-not [Environment]::Is64BitProcess -or
     throw 'Windows x64 の 64 ビット PowerShell で実行してください。'
 }
 
-$source = Join-Path (Split-Path -Parent $PSScriptRoot) 'out/ime'
-$install = Join-Path $env:ProgramFiles 'YY IME'
+$root = Split-Path -Parent $PSScriptRoot
+$source = Join-Path $root $(if ($Rust) { 'out/rust/ime' } else { 'out/ime' })
+$install = Join-Path $env:ProgramFiles $(if ($Rust) { 'YY IME Rust' } else { 'YY IME' })
+$binary = if ($Rust) { 'yy_ime_rust.dll' } else { 'YyIme.dll' }
+$build = if ($Rust) { 'rust/build.ps1' } else { 'build.ps1' }
+$displayName = if ($Rust) { 'YY IME (Rust)' } else { 'YY IME' }
 $targets = @(
     @{ Architecture = 'x86'; Regsvr32 = "$env:windir\SysWOW64\regsvr32.exe" }
     @{ Architecture = 'x64'; Regsvr32 = "$env:windir\System32\regsvr32.exe" }
 )
 
 function Invoke-Registration($target, [bool]$remove) {
-    $dll = Join-Path $install "$($target.Architecture)/YyIme.dll"
+    $dll = Join-Path $install "$($target.Architecture)/$binary"
     $arguments = if ($remove) { "/s /u `"$dll`"" } else { "/s `"$dll`"" }
     $process = Start-Process -FilePath $target.Regsvr32 -ArgumentList $arguments -PassThru -Wait -WindowStyle Hidden
     if ($process.ExitCode -ne 0) {
@@ -25,9 +29,9 @@ function Invoke-Registration($target, [bool]$remove) {
 
 if ($Action -eq 'Install') {
     foreach ($target in $targets) {
-        foreach ($name in 'YyIme.dll', 'dictionary.bin') {
+        foreach ($name in $binary, 'dictionary.bin') {
             $path = Join-Path $source "$($target.Architecture)/$name"
-            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "先に build.ps1 を実行してください。$path" }
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "先に $build を実行してください。$path" }
         }
     }
     $registered = [System.Collections.Generic.List[object]]::new()
@@ -36,7 +40,7 @@ if ($Action -eq 'Install') {
             $architecture = $target.Architecture
             $path = Join-Path $install $architecture
             New-Item -ItemType Directory -Force $path | Out-Null
-            Copy-Item -LiteralPath (Join-Path $source "$architecture/YyIme.dll") -Destination $path -Force
+            Copy-Item -LiteralPath (Join-Path $source "$architecture/$binary") -Destination $path -Force
             Copy-Item -LiteralPath (Join-Path $source "$architecture/dictionary.bin") -Destination $path -Force
         }
         foreach ($target in $targets) {
@@ -48,18 +52,18 @@ if ($Action -eq 'Install') {
         foreach ($target in $registered) { Invoke-Registration $target $true }
         throw
     }
-    Write-Output 'YY IME を登録しました。Windows の日本語キーボード一覧から追加してください。'
+    Write-Output "$displayName を登録しました。Windows の日本語キーボード一覧から追加してください。"
 }
 else {
     foreach ($target in $targets) {
         $path = Join-Path $install $target.Architecture
-        if (Test-Path -LiteralPath (Join-Path $path 'YyIme.dll') -PathType Leaf) {
+        if (Test-Path -LiteralPath (Join-Path $path $binary) -PathType Leaf) {
             Invoke-Registration $target $true
         }
     }
     foreach ($target in $targets) {
         $path = Join-Path $install $target.Architecture
-        foreach ($name in 'YyIme.dll', 'dictionary.bin') {
+        foreach ($name in $binary, 'dictionary.bin') {
             $file = Join-Path $path $name
             if (Test-Path -LiteralPath $file -PathType Leaf) {
                 try { Remove-Item -LiteralPath $file -ErrorAction Stop }

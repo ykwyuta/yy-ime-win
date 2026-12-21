@@ -1,0 +1,13 @@
+[package]
+name = "yy-ime-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+regex = "1"
+
+[dev-dependencies]
+flate2 = "1"
