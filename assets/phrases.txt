@@ -1,0 +1,272 @@
+# 例文集。書式: 「@ カテゴリ」の下に「日本語 | English」。改行は \n と書く。
+# 〇〇 と [ ] は埋める場所。これを含む例文は、選ぶと編集画面が開く。
+@ 挨拶・書き出し
+お世話になっております。〇〇株式会社の〇〇です。 | Hello, this is [your name] from [company].
+いつもお世話になっております。 | I hope this message finds you well.
+初めてご連絡いたします。〇〇と申します。 | My name is [your name], and I am writing to you for the first time.
+突然のご連絡失礼いたします。 | Please excuse this unexpected message.
+〇〇様のご紹介でご連絡いたしました。 | I was referred to you by [name].
+ご無沙汰しております。お変わりなくお過ごしでしょうか。 | It has been a while. I hope you have been well.
+先日はありがとうございました。 | Thank you for your time the other day.
+〇〇の件でご連絡いたしました。 | I am writing regarding [subject].
+お忙しいところ恐れ入ります。 | I know you are busy, so thank you for taking a moment to read this.
+早速のご返信ありがとうございます。 | Thank you for your prompt reply.
+夜分遅くに失礼いたします。 | I apologize for contacting you so late.
+本日より〇〇を担当いたします。よろしくお願いいたします。 | I will be handling [project] starting today. I look forward to working with you.
+@ お礼
+ありがとうございます。大変助かりました。 | Thank you very much. That was a great help.
+ご対応いただき、ありがとうございました。 | Thank you for taking care of this.
+お忙しい中お時間をいただき、ありがとうございました。 | Thank you for making time in your busy schedule.
+ご丁寧に教えていただき、感謝いたします。 | I appreciate your detailed explanation.
+貴重なご意見をありがとうございます。 | Thank you for your valuable feedback.
+迅速にご対応いただき、感謝しております。 | I am grateful for your quick response.
+ご協力のおかげで、無事に終えることができました。 | Thanks to your cooperation, we were able to finish successfully.
+お心遣いに感謝いたします。 | Thank you for your thoughtfulness.
+資料をお送りいただき、ありがとうございます。 | Thank you for sending the materials.
+〇〇についてご相談に乗っていただき、ありがとうございました。 | Thank you for your advice on [topic].
+重ねてお礼申し上げます。 | Thank you once again.
+長い間お世話になりました。心より感謝申し上げます。 | Thank you sincerely for all your support over the years.
+@ お詫び
+ご迷惑をおかけし、申し訳ございません。 | I apologize for the inconvenience.
+ご返信が遅くなり、申し訳ございません。 | I am sorry for the late reply.
+こちらの確認不足でした。お詫びいたします。 | This was an oversight on our part. Please accept our apologies.
+説明が不十分で、誤解を招いてしまいました。 | My explanation was insufficient and caused a misunderstanding.
+今後このようなことがないよう、再発防止に努めます。 | We will take steps to make sure this does not happen again.
+先ほどのメールに誤りがありました。正しくは〇〇です。 | There was a mistake in my previous email. The correct information is [correction].
+添付ファイルを付け忘れておりました。改めてお送りします。 | I forgot to attach the file. Please find it attached to this message.
+ご期待に沿えず、申し訳ございません。 | I am sorry that we could not meet your expectations.
+急な変更となり、申し訳ございません。 | I apologize for the sudden change.
+お待たせして申し訳ございません。 | I am sorry to have kept you waiting.
+電車の遅延により、〇〇分ほど遅れます。申し訳ございません。 | I will be about [number] minutes late due to a train delay. I am very sorry.
+行き違いでしたら、ご容赦ください。 | If our messages have crossed, please disregard this one.
+@ 依頼・お願い
+お手数をおかけしますが、よろしくお願いいたします。 | I am sorry for the trouble, and thank you in advance for your help.
+ご確認をお願いいたします。 | Could you please check this?
+〇〇までにご返信いただけますと幸いです。 | I would appreciate your reply by [date].
+差し支えなければ、〇〇について教えていただけますか。 | If you don't mind, could you tell me about [topic]?
+資料をお送りいただけますでしょうか。 | Could you please send me the materials?
+内容をご確認のうえ、ご意見をいただけますか。 | Could you review the contents and give me your feedback?
+ご検討のほど、よろしくお願いいたします。 | We would appreciate your consideration.
+可能であれば、〇〇に変更していただけますか。 | If possible, could you change it to [alternative]?
+お時間のあるときに、ご覧いただければ幸いです。 | I would be grateful if you could take a look when you have time.
+関係者の皆様へご共有をお願いいたします。 | Please share this with everyone involved.
+ご協力いただけますよう、お願い申し上げます。 | We kindly ask for your cooperation.
+ご不明な点がありましたら、お気軽にお問い合わせください。 | Please feel free to contact me if you have any questions.
+@ 確認・質問
+〇〇という理解で合っていますか。 | Am I correct in understanding that [understanding]?
+念のため確認させてください。 | Let me just double-check.
+もう少し詳しく教えていただけますか。 | Could you explain in a little more detail?
+具体的な例を挙げていただけますか。 | Could you give me a specific example?
+期限はいつまででしょうか。 | When is the deadline?
+担当の方はどなたでしょうか。 | Who is the person in charge?
+進捗はいかがでしょうか。 | How is the progress?
+どちらがご都合よろしいでしょうか。 | Which would be more convenient for you?
+認識に違いがないか、確認させてください。 | I would like to make sure we are on the same page.
+ほかに気になる点はございますか。 | Do you have any other concerns?
+〇〇と〇〇の違いは何でしょうか。 | What is the difference between [A] and [B]?
+こちらの内容で進めてもよろしいでしょうか。 | May I proceed with this?
+@ 日程調整・会議
+打ち合わせのお時間をいただけますか。 | Could we arrange a time for a meeting?
+下記の日程でご都合はいかがでしょうか。\n・〇〇\n・〇〇 | Would any of the following times work for you?\n- [option 1]\n- [option 2]
+〇月〇日〇時からでお願いいたします。 | I would like to schedule it for [date] at [time].
+その日は都合がつかないため、別の日程をご提案いただけますか。 | I am unavailable that day. Could you suggest another date?
+日程を変更していただくことは可能でしょうか。 | Would it be possible to reschedule?
+会議のリンクをお送りします。 | I will send you the meeting link.
+会議は〇〇分ほどを予定しています。 | The meeting is expected to take about [number] minutes.
+本日の議題は〇〇です。 | Today's agenda is [topic].
+それでは、始めさせていただきます。 | Let's get started.
+ご質問はございますか。 | Are there any questions?
+この件は次回に持ち越しましょう。 | Let's carry this over to the next meeting.
+決定事項と担当者を確認します。 | Let me confirm the decisions and who is responsible for each.
+議事録をお送りします。修正があればお知らせください。 | Here are the minutes. Please let me know if anything needs to be corrected.
+音声が聞こえにくいようです。 | I am having trouble hearing you.
+@ 報告・連絡・相談
+〇〇が完了しましたので、ご報告いたします。 | I am pleased to report that [task] is complete.
+現在、〇〇を進めております。 | We are currently working on [task].
+予定どおり進んでいます。 | Everything is on schedule.
+予定より〇〇日ほど遅れています。 | We are about [number] days behind schedule.
+進捗は約〇〇%です。 | We are about [number]% done.
+ご相談したいことがあります。少しお時間をいただけますか。 | There is something I would like to discuss. Do you have a moment?
+問題が見つかりましたので、共有いたします。 | We have found a problem, so I am sharing the details.
+詳しくは添付の資料をご覧ください。 | Please see the attached document for details.
+本日は体調不良のため、お休みをいただきます。 | I am not feeling well, so I will take the day off today.
+本日は在宅で勤務いたします。 | I will be working from home today.
+〇〇から〇〇まで休暇をいただきます。 | I will be on leave from [start date] to [end date].
+わかり次第、改めてご連絡いたします。 | I will contact you again as soon as I know more.
+お先に失礼します。 | I am heading out for the day.
+@ 返信・承諾
+承知いたしました。 | Understood.
+かしこまりました。すぐに対応いたします。 | Certainly. I will take care of it right away.
+問題ございません。そのまま進めてください。 | That is fine. Please go ahead.
+確認しました。ありがとうございます。 | Confirmed. Thank you.
+喜んで参加いたします。 | I would be happy to attend.
+ご提示の条件で承ります。 | We accept the terms you have proposed.
+社内で確認のうえ、改めてご連絡いたします。 | I will check internally and get back to you.
+〇〇までに回答いたします。 | I will respond by [date].
+その日程で問題ありません。 | That schedule works for me.
+ご提案の内容に賛成です。 | I agree with your proposal.
+後ほど確認いたします。 | I will take a look later.
+おっしゃるとおりです。 | You are absolutely right.
+@ お断り・辞退
+せっかくですが、今回は見送らせていただきます。 | Thank you for the offer, but we will have to pass this time.
+あいにくその日は予定がございます。 | Unfortunately, I have a prior commitment that day.
+誠に残念ですが、ご要望にはお応えできません。 | We regret that we are unable to accommodate your request.
+またの機会がございましたら、ぜひお願いいたします。 | I hope we will have another opportunity in the future.
+検討の結果、今回はお断りすることにいたしました。 | After careful consideration, we have decided to decline.
+お気持ちだけありがたく頂戴いたします。 | I truly appreciate the thought.
+現在手がいっぱいのため、お引き受けできません。 | I am fully occupied at the moment and cannot take this on.
+予算の都合上、難しい状況です。 | It would be difficult because of budget constraints.
+代わりに〇〇をご提案いたします。 | I would like to suggest [alternative] instead.
+お誘いありがとうございます。今回は遠慮しておきます。 | Thank you for inviting me, but I will sit this one out.
+@ 催促・リマインド
+先日お送りしたメールはご覧いただけましたでしょうか。 | Have you had a chance to look at the email I sent the other day?
+〇〇の件、その後いかがでしょうか。 | Are there any updates on [subject]?
+締め切りは〇〇ですので、よろしくお願いいたします。 | This is a reminder that the deadline is [date].
+まだ確認が取れておりませんので、ご連絡いたしました。 | I am following up because we have not yet received confirmation.
+お急ぎ立てして申し訳ございません。 | I am sorry to rush you.
+本日中にご回答いただけますと助かります。 | It would be helpful if you could reply by the end of today.
+すでにご対応済みでしたら、本メールは破棄してください。 | If you have already taken care of this, please ignore this email.
+明日の打ち合わせのリマインドです。 | This is a reminder about tomorrow's meeting.
+お支払いが確認できておりません。ご確認をお願いいたします。 | We have not been able to confirm your payment. Could you please look into it?
+期日が過ぎておりますので、至急ご対応をお願いいたします。 | The due date has passed. We ask that you respond as soon as possible.
+@ 提案・意見
+〇〇してはいかがでしょうか。 | How about [suggestion]?
+私は〇〇だと考えます。 | In my opinion, [opinion].
+その理由は三つあります。 | There are three reasons for this.
+別の方法も検討したほうがよいと思います。 | I think we should also consider another approach.
+おおむね賛成ですが、一点気になることがあります。 | I mostly agree, but I have one concern.
+費用と効果の両面から比較しましょう。 | Let's compare them in terms of both cost and benefit.
+優先順位を決めてから進めませんか。 | Shall we set priorities before moving forward?
+まずは小さく試してみることをおすすめします。 | I recommend trying it on a small scale first.
+現実的な落としどころを探りましょう。 | Let's look for a realistic compromise.
+その点については、少し違う見方をしています。 | I see that point a little differently.
+長期的に見れば、こちらのほうが有利です。 | In the long run, this option is more advantageous.
+@ 結びの言葉
+今後ともよろしくお願いいたします。 | I look forward to continuing to work with you.
+ご返信をお待ちしております。 | I look forward to hearing from you.
+取り急ぎ、ご連絡まで。 | This is just a quick note to let you know.
+どうぞよろしくお願い申し上げます。 | Thank you, and best regards.
+お体にお気をつけてお過ごしください。 | Please take good care of yourself.
+お会いできるのを楽しみにしております。 | I look forward to meeting you.
+皆様によろしくお伝えください。 | Please give my regards to everyone.
+良い週末をお過ごしください。 | Have a nice weekend.
+引き続きよろしくお願いいたします。 | Thank you for your continued support.
+ご活躍をお祈りしております。 | I wish you every success.
+@ 電話・不在
+お電話ありがとうございます。〇〇でございます。 | Thank you for calling. This is [name].
+少々お待ちください。 | Please hold for a moment.
+あいにく〇〇は席を外しております。 | I am afraid [name] is away from their desk at the moment.
+戻りましたら、折り返しお電話いたします。 | We will call you back when they return.
+ご伝言を承りましょうか。 | May I take a message?
+お電話が遠いようですので、もう一度お願いできますか。 | I can barely hear you. Could you say that again?
+ただいま会議中のため、後ほどかけ直します。 | I am in a meeting now. I will call you back later.
+お名前の漢字を教えていただけますか。 | Could you tell me how to spell your name?
+番号をお間違えのようです。 | I think you have the wrong number.
+〇〇まで不在にしております。お急ぎの方は〇〇までご連絡ください。 | I am out of the office until [date]. For urgent matters, please contact [name].
+@ 採用・就職
+貴社の〇〇職に応募いたします。 | I am applying for the position of [job title] at your company.
+履歴書と職務経歴書を添付いたします。 | I have attached my resume and work history.
+面接の機会をいただき、ありがとうございます。 | Thank you for the opportunity to interview.
+〇〇の経験が〇年あります。 | I have [number] years of experience in [field].
+私の強みは、粘り強く課題に取り組めることです。 | My strength is that I work persistently until a problem is solved.
+前職では〇〇を担当しておりました。 | In my previous job, I was in charge of [responsibility].
+貴社の〇〇に魅力を感じ、志望いたしました。 | I applied because I was attracted to your company's [quality].
+内定をいただき、誠にありがとうございます。 | Thank you very much for the job offer.
+誠に勝手ながら、選考を辞退させていただきたく存じます。 | I regret to inform you that I would like to withdraw my application.
+一日も早くお役に立てるよう努力いたします。 | I will do my best to contribute as soon as possible.
+@ 開発・コードレビュー
+レビューをお願いします。 | Could you please review this?
+問題ないと思います。承認します。 | Looks good to me. Approved.
+〇〇の不具合を修正しました。 | Fixed a bug in [component].
+この変更の目的は〇〇です。 | The purpose of this change is to [purpose].
+ここは関数に切り出したほうが読みやすいと思います。 | I think this would be more readable if extracted into a function.
+変数名をもう少し具体的にしていただけますか。 | Could you make the variable name more specific?
+この場合のテストも追加していただけますか。 | Could you add a test for this case too?
+値がnullの場合を考慮する必要がありそうです。 | It looks like we need to handle the case where the value is null.
+細かい点ですが、〇〇を直していただけると助かります。 | Nit: it would be nice if you could fix [detail].
+ご指摘ありがとうございます。修正しました。 | Thanks for pointing that out. I have fixed it.
+この対応は別のプルリクエストに分けます。 | I will handle this in a separate pull request.
+既存の動作には影響しません。 | This does not affect existing behavior.
+破壊的変更が含まれるため、ご注意ください。 | Please note that this includes a breaking change.
+コンフリクトを解消してからマージします。 | I will merge this after resolving the conflicts.
+手元の環境では再現しませんでした。 | I could not reproduce this in my environment.
+@ 障害・問い合わせ対応
+現在、〇〇に接続しづらい状況が発生しています。 | We are currently experiencing connectivity issues with [service].
+原因を調査しております。 | We are investigating the cause.
+影響範囲は〇〇です。 | The scope of the impact is [scope].
+暫定対応として〇〇を実施しました。 | As a temporary measure, we have [action].
+〇時〇分に復旧いたしました。 | Service was restored at [time].
+原因は〇〇でした。 | The cause was [cause].
+お使いの環境とバージョンを教えていただけますか。 | Could you tell us your environment and version?
+エラーメッセージの全文を送っていただけますか。 | Could you send us the full error message?
+再現する手順を教えていただけますか。 | Could you tell us the steps to reproduce the issue?
+一度再起動して、改善するかお試しください。 | Please restart it and see if that helps.
+〇月〇日〇時から〇時まで、メンテナンスを実施します。 | We will be performing maintenance on [date] from [start time] to [end time].
+お問い合わせの件は解決しましたでしょうか。 | Has your issue been resolved?
+ご報告ありがとうございます。担当者に共有しました。 | Thank you for your report. I have shared it with the person in charge.
+@ 日常会話・チャット
+了解です！ | Got it!
+今向かっています。 | I'm on my way.
+もうすぐ着きます。 | I'll be there soon.
+少し遅れそうです。先に始めていてください。 | I'm running a little late. Please start without me.
+今どこにいますか？ | Where are you now?
+後で連絡します。 | I'll get in touch later.
+今、話せますか？ | Can you talk now?
+ご飯に行きませんか？ | Do you want to grab a bite to eat?
+今日は楽しかったです。ありがとう！ | I had a great time today. Thank you!
+気をつけて帰ってください。 | Get home safe.
+おやすみなさい。また明日。 | Good night. See you tomorrow.
+すごいですね！ | That's amazing!
+それは大変でしたね。 | That must have been tough.
+無理しないでください。 | Don't push yourself too hard.
+返信は急ぎません。 | No rush to reply.
+@ お祝い・お見舞い
+お誕生日おめでとうございます。素敵な一年になりますように。 | Happy birthday! I hope you have a wonderful year.
+ご結婚おめでとうございます。末永くお幸せに。 | Congratulations on your marriage. I wish you a lifetime of happiness.
+ご出産おめでとうございます。 | Congratulations on your new baby.
+ご卒業おめでとうございます。 | Congratulations on your graduation.
+ご昇進おめでとうございます。 | Congratulations on your promotion.
+合格おめでとうございます。努力が実りましたね。 | Congratulations on passing. Your hard work paid off.
+一日も早いご回復をお祈りしております。 | I wish you a speedy recovery.
+どうぞご無理なさらず、ゆっくりお休みください。 | Please take it easy and get plenty of rest.
+心よりお悔やみ申し上げます。 | Please accept my deepest condolences.
+皆様のご無事をお祈りしております。 | I hope that everyone is safe.
+@ 季節の挨拶
+あけましておめでとうございます。本年もよろしくお願いいたします。 | Happy New Year! I look forward to another great year with you.
+どうぞ良いお年をお迎えください。 | I wish you a happy New Year.
+寒い日が続いておりますが、いかがお過ごしでしょうか。 | The cold weather continues. I hope you are doing well.
+日ごとに春らしくなってまいりました。 | It is feeling more like spring every day.
+桜の美しい季節となりました。 | The season of beautiful cherry blossoms has arrived.
+梅雨の時期となりましたが、お元気でお過ごしでしょうか。 | The rainy season is here. I hope you are doing well.
+暑中お見舞い申し上げます。 | I hope you are staying well in this summer heat.
+厳しい暑さが続きますので、ご自愛ください。 | Please take care of yourself during this intense heat.
+朝晩は涼しくなり、秋の気配を感じます。 | Mornings and evenings are cooler, and autumn is in the air.
+年末のお忙しい時期に恐れ入ります。 | I am sorry to trouble you during the busy year-end season.
+メリークリスマス。素敵な時間をお過ごしください。 | Merry Christmas! I hope you have a lovely time.
+@ レポート・論文
+本稿の目的は、〇〇を明らかにすることである。 | The purpose of this paper is to clarify [subject].
+近年、〇〇が注目を集めている。 | In recent years, [topic] has attracted attention.
+しかし、〇〇については十分に議論されていない。 | However, [issue] has not been sufficiently discussed.
+図〇に示すように、〇〇は増加傾向にある。 | As shown in Figure [number], [variable] has been increasing.
+この結果は、〇〇を示唆している。 | These results suggest that [implication].
+〇〇と〇〇の間には、強い相関が見られた。 | A strong correlation was observed between [A] and [B].
+その原因として、次の三点が考えられる。 | Three possible causes can be considered.
+第一に、〇〇が挙げられる。 | First, there is [point].
+一方で、〇〇という見方もある。 | On the other hand, some argue that [view].
+先行研究では、〇〇が指摘されている。 | Previous studies have pointed out that [finding].
+以上の結果から、〇〇と結論づけられる。 | From these results, it can be concluded that [conclusion].
+今後の課題として、〇〇が残されている。 | [Issue] remains a topic for future work.
+@ 旅行・外出
+〇〇へはどう行けばいいですか。 | How do I get to [place]?
+予約した〇〇です。チェックインをお願いします。 | I have a reservation under [name]. I would like to check in, please.
+荷物を預かっていただけますか。 | Could you keep my luggage?
+おすすめは何ですか。 | What do you recommend?
+〇〇のアレルギーがあります。 | I am allergic to [food].
+お会計をお願いします。 | Could I have the check, please?
+カードで払えますか。 | Can I pay by card?
+これはいくらですか。 | How much is this?
+写真を撮っていただけますか。 | Could you take a picture for me?
+ここから歩いてどのくらいかかりますか。 | How long does it take to walk there from here?
+道に迷ってしまいました。 | I am lost.
+もう少しゆっくり話していただけますか。 | Could you speak a little more slowly, please?
+助けてください。救急車を呼んでください。 | Please help me. Call an ambulance.

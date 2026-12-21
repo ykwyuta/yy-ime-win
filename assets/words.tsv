@@ -1,0 +1,148 @@
+# 見出し語、別表記・活用、日本語の意味、例文をタブ区切りで記載。
+accept	accepted,accepts,accepting	動詞。受け入れる、承諾する。	We accepted the proposal.（提案を承諾した。）
+access	accesses,accessed	名詞・動詞。利用する権限、アクセスする。	I need access to the shared folder.（共有フォルダーへのアクセス権が必要です。）
+account	accounts	名詞。口座、アカウント、説明。	Sign in to your account.（アカウントにサインインしてください。）
+acknowledge	acknowledged,acknowledges	動詞。認める、受け取ったことを知らせる。	Please acknowledge receipt.（受領したことをお知らせください。）
+adapt	adapted,adapts	動詞。適応する、用途に合わせて変える。	We adapted the design for tablets.（設計をタブレット向けに調整した。）
+add	added,adding,adds	動詞。加える、足す。	Add a new row.（新しい行を追加する。）
+address	addresses,addressed	名詞。住所、アドレス。動詞。問題に対処する、宛てる。	We need to address this issue.（この問題に対処する必要がある。）
+affect	affects,affected	動詞。影響を与える。	The change affects all users.（変更は全利用者に影響する。）
+allow	allowed,allows,allowing	動詞。許可する、可能にする。	Allow notifications.（通知を許可する。）
+alternative	alternatives	名詞。代替案。形容詞。代替の。	Is there an alternative?（代替案はありますか。）
+append	appends,appended	動詞。末尾に追加する。	Append the result to the file.（結果をファイルの末尾に追記する。）
+apply	applies,applied,applying	動詞。適用する、応募する、申し込む。	Apply the patch.（パッチを適用する。）
+argument	arguments,args	名詞。議論、主張。プログラムに渡す引数。	Pass the file path as an argument.（ファイルのパスを引数として渡す。）
+array	arrays	名詞。配列、並び。	Store the names in an array.（名前を配列に格納する。）
+assign	assigns,assigned	動詞。割り当てる、代入する。	Assign a value to the variable.（変数に値を代入する。）
+assume	assumes,assumed	動詞。仮定する、役割を引き受ける。	Assume the input is valid.（入力が有効だと仮定する。）
+available	| 形容詞。利用できる、入手できる、予定が空いている。	Is the update available?（更新は利用できますか。）
+avoid	avoids,avoided	動詞。避ける。	Avoid duplicate entries.（重複する項目を避ける。）
+backup	backups,back up	名詞。予備、バックアップ。back up は「バックアップを取る」。	Restore the backup.（バックアップを復元する。）
+branch	branches,branched	名詞。枝、支店、分岐、ブランチ。動詞。分岐する。	Create a branch for the change.（変更用のブランチを作成する。）
+build	builds,built,building	動詞。組み立てる、ビルドする。名詞。ビルド成果物。	Build the app before testing it.（テスト前にアプリをビルドする。）
+cache	caches,cached,caching	名詞。再利用のための一時保存領域。動詞。一時保存する。	Clear the browser cache.（ブラウザーのキャッシュを消去する。）
+cancel	canceled,cancelled,canceling,cancelling	動詞。取り消す、中止する。	Cancel the download.（ダウンロードを中止する。）
+capture	captures,captured	動詞。捕らえる、記録する、取り込む。	Capture the selected text.（選択した文字列を取得する。）
+commit	commits,committed,committing	動詞。確定する、約束する。Git では変更を履歴に記録する。名詞。変更の記録。	Commit the changes.（変更をコミットする。）
+compare	compares,compared	動詞。比較する。	Compare the two results.（2つの結果を比較する。）
+compile	compiles,compiled,compiling	動詞。まとめる、ソースを実行可能な形式などに変換する。	Compile the source code.（ソースコードをコンパイルする。）
+complete	completes,completed,completion	形容詞。完全な。動詞。完了する、補完する。	Complete the installation.（インストールを完了する。）
+configure	configures,configured,configuration	動詞。設定する。	Configure the keyboard shortcut.（キーボードショートカットを設定する。）
+connection	connections	名詞。接続、関連。	Check the network connection.（ネットワーク接続を確認する。）
+contain	contains,contained	動詞。含む、収める。	This file contains examples.（このファイルには例が載っている。）
+context	contexts	名詞。文脈、前後関係、処理の状態。	The meaning depends on the context.（意味は文脈によって変わる。）
+convert	converts,converted,conversion	動詞。変換する。	Convert the text to uppercase.（文字を大文字に変換する。）
+copy	copies,copied,copying	名詞。写し。動詞。コピーする。	Copy the text to the clipboard.（文字列をクリップボードにコピーする。）
+current	currently	形容詞。現在の。名詞。流れ、電流。	Show the current directory.（現在のディレクトリを表示する。）
+cursor	cursors	名詞。カーソル。入力位置などを示す表示。	Move the cursor to the next line.（カーソルを次の行に移動する。）
+data	datum	名詞。データ、資料。	Save the data locally.（データを端末内に保存する。）
+debug	debugged,debugging	動詞。プログラムの不具合を調査し、修正する。	Debug the application.（アプリケーションをデバッグする。）
+default	defaults	名詞・形容詞。既定値、既定の。	Restore the default settings.（既定の設定に戻す。）
+delete	deletes,deleted,deleting	動詞。削除する。	Delete the temporary file.（一時ファイルを削除する。）
+deploy	deploys,deployed,deployment	動詞。配置する。ソフトウェアを利用できる環境へ展開する。	Deploy the app to the test environment.（アプリをテスト環境に展開する。）
+directory	directories	名詞。ディレクトリ、フォルダー、名簿。	Open the parent directory.（親ディレクトリを開く。）
+disable	disables,disabled	動詞。無効にする。	Disable automatic updates.（自動更新を無効にする。）
+display	displays,displayed	動詞。表示する。名詞。表示、画面。	Display the results in a list.（結果を一覧表示する。）
+download	downloads,downloaded	動詞・名詞。ダウンロードすること。	Download the dictionary.（辞書をダウンロードする。）
+duplicate	duplicates,duplicated	形容詞。重複の。動詞。複製する。	Remove duplicate rows.（重複する行を取り除く。）
+eager	eagerly	形容詞。熱望している、しきりにしたがる。	She is eager to learn.（彼女は学びたがっている。）
+edit	edits,edited,editing	動詞。編集する。	Edit the template first.（先にテンプレートを編集する。）
+effect	effects	名詞。効果、影響。動詞。実現する。	The setting takes effect on restart.（再起動すると設定が有効になる。）
+enable	enables,enabled	動詞。有効にする、できるようにする。	Enable the input method.（入力方式を有効にする。）
+environment	environments	名詞。環境。	It works in the test environment.（テスト環境で動作する。）
+error	errors	名詞。誤り、エラー。	The log explains the error.（ログにエラーの説明がある。）
+estimate	estimates,estimated	動詞・名詞。見積もる、見積もり。	Estimate the time required.（必要な時間を見積もる。）
+example	examples	名詞。例、使用例。	Read the example first.（まず例を読む。）
+execute	executes,executed,execution	動詞。実行する、遂行する。	Execute the command in the terminal.（ターミナルでコマンドを実行する。）
+expand	expands,expanded	動詞。広げる、展開する。	Expand the archive.（アーカイブを展開する。）
+export	exports,exported	動詞・名詞。書き出す、輸出する。	Export the results as CSV.（結果を CSV として書き出す。）
+fetch	fetches,fetched,fetching	動詞。取ってくる、取得する。	Fetch the latest changes.（最新の変更を取得する。）
+file	files,filed,filing	名詞。ファイル、書類。動詞。提出する、保管する。	File a bug report.（バグ報告を提出する。）
+filter	filters,filtered,filtering	名詞・動詞。フィルター、条件で絞り込む。	Filter the results by date.（結果を日付で絞り込む。）
+flag	flags,flagged	名詞。旗、状態を示す値、コマンドのオプション。動詞。印を付ける。	Use the verbose flag.（詳細出力のオプションを使う。）
+focus	focused,focussed	名詞。焦点、入力フォーカス。動詞。集中する。	Focus on the main issue.（主要な問題に集中する。）
+foreground	| 名詞。前景、前面。	Bring the window to the foreground.（ウィンドウを前面に出す。）
+format	formats,formatted,formatting	名詞。形式、書式。動詞。整形する、初期化する。	Format the text as a table.（テキストを表形式に整える。）
+forward	forwards,forwarded	副詞。前方へ。動詞。転送する。	Forward the message to the team.（メッセージをチームに転送する。）
+generate	generates,generated	動詞。生成する。	Generate a report each day.（毎日レポートを生成する。）
+handle	handles,handled,handling	動詞。扱う、対処する。名詞。持ち手、識別子。	Handle missing values.（欠損値を処理する。）
+hello	hi	間投詞。こんにちは、もしもし。	Hello, nice to meet you.（こんにちは、はじめまして。）
+ignore	ignores,ignored	動詞。無視する。	Ignore blank lines.（空行を無視する。）
+import	imports,imported	動詞・名詞。取り込む、輸入する。	Import a list of words.（単語一覧を取り込む。）
+include	includes,included	動詞。含む、含める。	Include hidden files.（隠しファイルも含める。）
+insert	inserts,inserted,insertion	動詞。挿入する。	Insert text at the cursor.（カーソル位置に文字を挿入する。）
+install	installs,installed,installation	動詞。インストールする、設置する。	Install the new version.（新しいバージョンをインストールする。）
+issue	issues,issued	名詞。問題、論点、発行物。動詞。発行する。	Report the issue to the maintainer.（問題を保守担当者に報告する。）
+launch	launches,launched	動詞。開始する、起動する。	Launch the desktop app.（デスクトップアプリを起動する。）
+local	locally	形容詞。局所的な、端末内の、地元の。	Use a local model.（端末内のモデルを使う。）
+lookup	look up	名詞。検索、参照。look up は「調べる」。	Look up an unfamiliar word.（知らない単語を調べる。）
+match	matches,matched,matching	動詞。一致する。名詞。一致、試合。	Find the first match.（最初の一致箇所を見つける。）
+merge	merges,merged,merging	動詞。結合する、変更を取り込む。	Merge the branch.（ブランチをマージする。）
+method	methods	名詞。方法、オブジェクトの操作を表すメソッド。	Choose a different method.（別の方法を選ぶ。）
+monitor	monitors,monitored	名詞。画面、監視装置。動詞。監視する。	Monitor the process.（プロセスを監視する。）
+move	moves,moved,moving	動詞。移動する、動かす。	Move the file to another folder.（ファイルを別のフォルダーに移す。）
+option	options,optional	名詞。選択肢、オプション。形容詞 optional は「任意の」。	This option changes the sort order.（このオプションで並び順が変わる。）
+output	outputs	名詞。出力、成果物。動詞。出力する。	Save the output to a file.（出力をファイルに保存する。）
+override	overrides,overrode,overridden	動詞・名詞。上書きする、既定動作を置き換える。	This option overrides the default.（このオプションは既定値を上書きする。）
+parameter	parameters	名詞。パラメーター、仮引数、条件を指定する値。	The method has two parameters.（このメソッドには2つの仮引数がある。）
+parse	parses,parsed,parsing	動詞。構文解析する、形式に従って読み取る。	Parse the JSON response.（JSON の応答を解析する。）
+path	paths	名詞。経路。ファイルやディレクトリの場所を表すパス。	Enter the full path.（完全なパスを入力する。）
+pending	| 形容詞。保留中の、未確定の。	There are two pending changes.（保留中の変更が2件ある。）
+pipeline	pipelines	名詞。パイプライン。処理の出力を次の処理に渡す連なり。	The pipeline filters the output.（パイプラインは出力を絞り込む。）
+prefix	prefixes,prefixed	名詞。接頭辞、先頭に付ける文字列。	Add a prefix to each file name.（各ファイル名に接頭辞を付ける。）
+prevent	prevents,prevented	動詞。防ぐ、妨げる。	Prevent accidental deletion.（誤削除を防ぐ。）
+process	processes,processed,processing	名詞。処理、工程、プログラムの実行単位。動詞。処理する。	The process is still running.（プロセスはまだ動いている。）
+provide	provides,provided	動詞。提供する、備える。	Provide a short description.（短い説明を付ける。）
+query	queries,queried	名詞。問い合わせ、検索条件。動詞。問い合わせる。	Run a query against the database.（データベースにクエリを実行する。）
+queue	queues,queued,queuing,queueing	名詞。順番待ちの列、キュー。動詞。待ち行列に入れる。	The job is in the queue.（ジョブは実行待ちである。）
+range	ranges	名詞。範囲、幅。	Select a range of cells.（セルの範囲を選択する。）
+read	reads,reading	動詞。読む、読み取る。過去形も read と綴り、発音は変わる。	Read the file line by line.（ファイルを1行ずつ読む。）
+record	records,recorded	名詞。記録、データの1件。動詞。記録する。	Record the result.（結果を記録する。）
+recursive	recursively,recursion	形容詞。再帰的な。処理の中で同じ処理を呼び出す、または下位の階層をたどる。	Search directories recursively.（下位ディレクトリまで検索する。）
+release	releases,released	動詞。公開する、解放する。名詞。公開版。	Release the new version.（新しいバージョンを公開する。）
+remove	removes,removed,removing	動詞。取り除く、削除する。	Remove unused options.（使っていないオプションを取り除く。）
+rename	renames,renamed	動詞。名前を変更する。	Rename the file.（ファイルの名前を変更する。）
+replace	replaces,replaced,replacement	動詞。交換する、置き換える。	Replace the selected text.（選択した文字列を置き換える。）
+request	requests,requested	名詞。依頼、要求。動詞。依頼する。	Send a request to the server.（サーバーに要求を送る。）
+required	require,requires	形容詞。必須の、必要な。	A password is required.（パスワードが必要です。）
+reset	resets,resetting	動詞・名詞。初期状態に戻す、リセット。	Reset the settings.（設定を初期状態に戻す。）
+resolve	resolves,resolved,resolving	動詞。解決する、名前を実体に対応付ける。	Resolve the merge conflict.（マージの競合を解決する。）
+restore	restores,restored	動詞。復元する、元に戻す。	Restore the previous version.（以前のバージョンを復元する。）
+retry	retries,retried	動詞・名詞。再試行すること。	Retry the operation.（操作をもう一度試す。）
+return	returns,returned	動詞。返す、戻る。名詞。戻り値、帰還。	Return the number of results.（結果の件数を返す。）
+run	runs,ran,running	動詞。走る、実行する、稼働する。	Run the tests before release.（公開前にテストを実行する。）
+save	saves,saved,saving	動詞。保存する、救う、節約する。	Save the settings.（設定を保存する。）
+search	searches,searched	動詞・名詞。検索すること、探すこと。	Search for a word.（単語を検索する。）
+select	selects,selected,selection	動詞。選ぶ、範囲選択する。	Select a sentence.（文を選択する。）
+serialize	serializes,serialized,serialization	動詞。データを保存・転送できる形式に変換する。	Serialize the settings to JSON.（設定を JSON に変換する。）
+shortcut	shortcuts	名詞。近道、ショートカットキー、リンク。	Press the shortcut to open the panel.（ショートカットキーでパネルを開く。）
+shell	shells	名詞。殻、コマンドを解釈して実行するプログラム。	Open a PowerShell session.（PowerShell のセッションを開く。）
+snippet	snippets	名詞。短い抜粋、再利用する短いコードや定型文。	Insert a saved snippet.（保存済みの定型文を挿入する。）
+sort	sorts,sorted,sorting	動詞。並べ替える。名詞。種類。	Sort by size.（サイズ順に並べ替える。）
+source	sources	名詞。出所、源、ソースコード。	Check the original source.（元の情報を確認する。）
+store	stores,stored,storing	動詞。保存する、蓄える。名詞。店、保管場所。	Store the settings on disk.（設定をディスクに保存する。）
+string	strings	名詞。文字列、ひも。	The result is an empty string.（結果は空の文字列である。）
+submit	submits,submitted	動詞。提出する、送信する。	Submit the form.（フォームを送信する。）
+suffix	suffixes	名詞。接尾辞、末尾に付ける文字列。	Add a suffix to the name.（名前の末尾に文字列を付ける。）
+support	supports,supported	動詞。支援する、対応する。名詞。支援、対応。	The editor supports Unicode.（エディターは Unicode に対応する。）
+target	targets,targeted	名詞。対象、目標。動詞。対象とする。	Check the target window.（対象のウィンドウを確認する。）
+template	templates	名詞。ひな型、テンプレート。	Create a message from the template.（テンプレートからメッセージを作る。）
+terminal	terminals	名詞。端末、ターミナル、終点。	Open a terminal window.（ターミナルのウィンドウを開く。）
+text	texts,texted	名詞。文章、文字列。動詞。メッセージを送る。	Select the text you want to translate.（翻訳したい文章を選ぶ。）
+timeout	time out,timeouts	名詞。制限時間、時間切れ。time out は「時間切れになる」。	Increase the connection timeout.（接続の制限時間を延ばす。）
+token	tokens	名詞。しるし、処理単位。構文解析における字句など。	Read the next token.（次のトークンを読み取る。）
+translate	translates,translated,translation	動詞。翻訳する、別の形式に変換する。	Translate the sentence into Japanese.（文を日本語に翻訳する。）
+trigger	triggers,triggered	動詞。引き起こす、発動させる。名詞。引き金、起動条件。	The shortcut triggers a lookup.（ショートカットが検索を起動する。）
+undo	undoes,undid,undone	動詞。取り消す、元に戻す。	Undo the last edit.（直前の編集を元に戻す。）
+update	updates,updated,updating	動詞・名詞。更新すること。	Update the dictionary.（辞書を更新する。）
+upload	uploads,uploaded	動詞・名詞。アップロードすること。	Upload the document.（文書をアップロードする。）
+user	users	名詞。利用者、ユーザー。	Ask the user to choose a language.（利用者に言語を選んでもらう。）
+validate	validates,validated,validation	動詞。有効性を確認する、検証する。	Validate the input.（入力を検証する。）
+value	values,valued	名詞。値、価値。動詞。重んじる。	Enter a numeric value.（数値を入力する。）
+variable	variables	名詞。変数。形容詞。変化する。	Declare a variable.（変数を宣言する。）
+verbose	verbosely,verbosity	形容詞。冗長な。コマンドの出力では「詳細な」。	Enable verbose logging.（詳細ログを有効にする。）
+verify	verifies,verified,verification	動詞。検証する、確かめる。	Verify the build result.（ビルド結果を確認する。）
+wake	wakes,woke,woken	動詞。目覚める、起動状態に戻す。	Wake the computer from sleep.（PC をスリープから復帰させる。）
+window	windows	名詞。窓、アプリのウィンドウ、時間枠。	Switch to the previous window.（前のウィンドウに切り替える。）
+word	words	名詞。単語、言葉。	Check the meaning of the word.（単語の意味を確認する。）
+write	writes,wrote,written,writing	動詞。書く、書き込む。	Write the result to a file.（結果をファイルに書き込む。）
