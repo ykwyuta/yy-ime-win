@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <YyDesktopFramework Condition="'$(YyDesktopFramework)' == ''">net10.0-windows</YyDesktopFramework>
+    <TargetFramework>$(YyDesktopFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Desktop/CommandCatalog.cs;../../src/Desktop/LocalData.cs"/>
+    <Content Include="../../assets/commands/*.txt" Link="assets/commands/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    <Content Include="../../assets/phrases.txt;../../assets/words.tsv" Link="assets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

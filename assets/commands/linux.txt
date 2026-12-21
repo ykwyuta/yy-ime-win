@@ -1,0 +1,754 @@
+# 書式:
+#   @ コマンド[, 別名] | 説明
+#   > サブコマンド | 説明          (以降の - と ! はこのサブコマンドのもの)
+#   - -a, --all | 説明             値を取る場合は「-n, --lines <行数>」、選択肢は「--sort <size,time>」
+#   ! 使用例 | 説明
+@ ls | ファイルの一覧を表示
+- -l | 詳細形式で表示
+- -a, --all | 隠しファイルも表示
+- -h, --human-readable | サイズを読みやすい単位で表示
+- -t | 更新日時の新しい順
+- -S | サイズの大きい順
+- -r, --reverse | 逆順にする
+- -R, --recursive | サブディレクトリも表示
+- -d, --directory | 中身でなくディレクトリ自体を表示
+- -1 | 1行に1件ずつ表示
+- -i, --inode | inode番号を表示
+- --sort <size,time,version,extension,none> | 並べ替えの基準
+- --color <auto,always,never> | 色付け
+! ls -lah | 隠しファイルも含め詳細表示
+! ls -lt | 新しい順に詳細表示
+@ cd | ディレクトリを移動
+! cd .. | 1つ上へ
+! cd - | 直前のディレクトリへ戻る
+! cd ~ | ホームへ
+@ pwd | 現在のディレクトリを表示
+- -P | シンボリックリンクを解決して表示
+@ cp | ファイルをコピー
+- -r, --recursive | ディレクトリごとコピー
+- -a, --archive | 属性を保ってまるごとコピー
+- -i, --interactive | 上書き前に確認
+- -f, --force | 強制的に上書き
+- -n, --no-clobber | 既存ファイルを上書きしない
+- -p | 日時や権限を保つ
+- -u, --update | 新しい場合だけコピー
+- -v, --verbose | 経過を表示
+@ mv | ファイルを移動・改名
+- -i, --interactive | 上書き前に確認
+- -f, --force | 確認せず上書き
+- -n, --no-clobber | 既存ファイルを上書きしない
+- -v, --verbose | 経過を表示
+@ rm | ファイルを削除(元に戻せない)
+- -r, --recursive | ディレクトリごと削除
+- -f, --force | 確認せず削除
+- -i | 1件ごとに確認
+- -I | 多数の削除前に1度だけ確認
+- -d, --dir | 空のディレクトリを削除
+- -v, --verbose | 経過を表示
+@ mkdir | ディレクトリを作成
+- -p, --parents | 親もまとめて作成
+- -m, --mode <権限> | 権限を指定
+- -v, --verbose | 経過を表示
+@ rmdir | 空のディレクトリを削除
+- -p, --parents | 空になった親も削除
+@ touch | 空ファイル作成・更新日時の変更
+- -c, --no-create | ファイルを作らない
+- -d, --date <日時> | 日時を指定
+- -r, --reference <ファイル> | 別ファイルの日時に合わせる
+@ ln | リンクを作成
+- -s, --symbolic | シンボリックリンクを作成
+- -f, --force | 既存のリンクを置き換え
+- -n, --no-dereference | リンク先ディレクトリをたどらない
+! ln -s target link | シンボリックリンクを作る
+@ cat | ファイルの内容を表示・連結
+- -n, --number | 行番号を付ける
+- -A, --show-all | 制御文字も表示
+- -s, --squeeze-blank | 連続する空行をまとめる
+@ less | 1画面ずつ表示
+- -N | 行番号を表示
+- -S | 長い行を折り返さない
+- -R | 色を表示
+- -i | 検索で大文字小文字を区別しない
+- +F | 末尾を追い続ける
+@ head | 先頭部分を表示
+- -n, --lines <行数> | 表示する行数
+- -c, --bytes <バイト数> | 表示するバイト数
+@ tail | 末尾部分を表示
+- -n, --lines <行数> | 表示する行数
+- -f, --follow | 追記を表示し続ける
+- -F | ローテート後も追い続ける
+- -c, --bytes <バイト数> | 表示するバイト数
+! tail -f /var/log/syslog | ログを監視
+@ wc | 行数・単語数・バイト数を数える
+- -l, --lines | 行数
+- -w, --words | 単語数
+- -c, --bytes | バイト数
+- -m, --chars | 文字数
+@ grep | 文字列を検索
+- -r, --recursive | サブディレクトリも検索
+- -i, --ignore-case | 大文字小文字を区別しない
+- -n, --line-number | 行番号を表示
+- -v, --invert-match | 一致しない行を表示
+- -l, --files-with-matches | ファイル名だけ表示
+- -c, --count | 一致した行数
+- -E, --extended-regexp | 拡張正規表現
+- -F, --fixed-strings | 正規表現でなく固定文字列
+- -P, --perl-regexp | Perl互換の正規表現
+- -w, --word-regexp | 単語単位で一致
+- -o, --only-matching | 一致部分だけ表示
+- -A, --after-context <行数> | 後ろの行も表示
+- -B, --before-context <行数> | 前の行も表示
+- -C, --context <行数> | 前後の行も表示
+- --include <パターン> | 対象ファイルを絞る
+- --exclude-dir <名前> | 除外するディレクトリ
+- --color <auto,always,never> | 一致部分の色付け
+! grep -rn "text" . | 現在の場所から再帰検索
+@ find | ファイルを探す
+- -name <パターン> | 名前で探す
+- -iname <パターン> | 名前で探す(大文字小文字を区別しない)
+- -type <f,d,l> | 種類(f:ファイル d:ディレクトリ l:リンク)
+- -size <サイズ> | サイズ(例 +10M)
+- -mtime <日数> | 更新日(例 -7 で7日以内)
+- -mmin <分> | 更新時刻(分)
+- -maxdepth <深さ> | 探す深さの上限
+- -mindepth <深さ> | 探す深さの下限
+- -path <パターン> | パスで探す
+- -not | 条件を否定
+- -empty | 空のもの
+- -user <ユーザー> | 所有者
+- -perm <権限> | 権限
+- -print0 | NUL区切りで出力
+- -exec <コマンド> | 見つけたものにコマンドを実行
+- -delete | 見つけたものを削除
+! find . -name "*.log" | 名前で探す
+! find . -type f -size +100M | 大きなファイルを探す
+! find . -name "*.tmp" -exec ls -l {} + | 見つけたものに実行
+@ sed | 文字列を置換・編集
+- -i, --in-place | ファイルを直接書き換える
+- -n, --quiet | 自動で出力しない
+- -e, --expression <式> | 編集内容を追加
+- -E, --regexp-extended | 拡張正規表現
+- -f, --file <ファイル> | スクリプトを読み込む
+! sed 's/old/new/g' file | 置換した結果を表示
+! sed -n '10,20p' file | 10〜20行目を表示
+@ awk | 列を取り出して処理
+- -F <区切り> | 区切り文字
+- -v <変数=値> | 変数を設定
+- -f <ファイル> | スクリプトを読み込む
+! awk '{print $1}' file | 1列目を表示
+! awk -F, '{sum+=$2} END {print sum}' file | 2列目を合計
+@ sort | 行を並べ替え
+- -n, --numeric-sort | 数値として
+- -r, --reverse | 逆順
+- -k, --key <列> | 基準の列
+- -t, --field-separator <区切り> | 区切り文字
+- -u, --unique | 重複を除く
+- -h, --human-numeric-sort | 2K 1G などの単位付き数値
+- -V, --version-sort | バージョン番号順
+@ uniq | 連続する重複行をまとめる
+- -c, --count | 件数を付ける
+- -d, --repeated | 重複した行だけ
+- -u, --unique | 重複しない行だけ
+- -i, --ignore-case | 大文字小文字を区別しない
+@ cut | 列を切り出す
+- -d, --delimiter <区切り> | 区切り文字
+- -f, --fields <列> | 列番号
+- -c, --characters <位置> | 文字位置
+! cut -d, -f1 file | CSVの1列目
+@ tr | 文字を置換・削除
+- -d, --delete | 文字を削除
+- -s, --squeeze-repeats | 連続する文字をまとめる
+- -c, --complement | 指定以外を対象にする
+@ tee | 画面とファイルの両方へ出力
+- -a, --append | 追記する
+@ xargs | 入力を引数にして実行
+- -n, --max-args <個数> | 1回に渡す個数
+- -I <記号> | 置き換える記号
+- -P, --max-procs <並列数> | 並列に実行
+- -0, --null | NUL区切り
+- -r, --no-run-if-empty | 入力が空なら実行しない
+- -t, --verbose | 実行内容を表示
+@ diff | 差分を表示
+- -u, --unified | unified形式
+- -r, --recursive | ディレクトリを比較
+- -y, --side-by-side | 左右に並べる
+- -i, --ignore-case | 大文字小文字を区別しない
+- -w, --ignore-all-space | 空白を無視
+- -q, --brief | 違いの有無だけ
+@ file | ファイルの種類を調べる
+- -b, --brief | ファイル名を表示しない
+- -i, --mime | MIMEタイプを表示
+@ stat | ファイルの詳しい情報
+- -c, --format <書式> | 出力の書式
+@ tree | ディレクトリを木構造で表示
+- -L <深さ> | 深さの上限
+- -a | 隠しファイルも表示
+- -d | ディレクトリだけ
+- -I <パターン> | 除外するもの
+@ chmod | 権限を変更
+- -R, --recursive | サブディレクトリも変更
+- -v, --verbose | 経過を表示
+! chmod +x script.sh | 実行可能にする
+! chmod 644 file | 所有者のみ書き込み可
+@ chown | 所有者を変更
+- -R, --recursive | サブディレクトリも変更
+- -h, --no-dereference | リンク自体を変更
+! chown user:group file | 所有者とグループを変更
+@ sudo | 管理者権限で実行
+- -u, --user <ユーザー> | 実行するユーザー
+- -i, --login | ログインシェルを開く
+- -s, --shell | シェルを開く
+- -k, --reset-timestamp | 認証の記憶を消す
+- -l, --list | 許可されたコマンドを表示
+@ df | ディスクの空き容量
+- -h, --human-readable | 読みやすい単位
+- -T, --print-type | ファイルシステムの種類
+- -i, --inodes | inodeの使用状況
+@ du | 使用容量を集計
+- -h, --human-readable | 読みやすい単位
+- -s, --summarize | 合計だけ
+- -d, --max-depth <深さ> | 表示する深さ
+- -a, --all | ファイルも表示
+- -c, --total | 総計を表示
+! du -sh * | 項目ごとの容量
+! du -h -d 1 . | 直下のディレクトリの容量
+@ free | メモリの使用状況
+- -h, --human | 読みやすい単位
+- -s, --seconds <秒> | 繰り返し表示
+@ ps | プロセスの一覧
+- -e | すべてのプロセス
+- -f | 詳細形式
+- -u <ユーザー> | ユーザーで絞る
+- -p <PID> | PIDで絞る
+- -o <項目> | 表示項目
+! ps aux | 全プロセスを詳しく表示
+! ps -ef | 全プロセスを親PID付きで表示
+@ top | プロセスを監視
+- -b | バッチ形式で出力
+- -n <回数> | 更新回数
+- -p <PID> | PIDで絞る
+- -d <秒> | 更新間隔
+@ htop | プロセスを見やすく監視
+- -u, --user <ユーザー> | ユーザーで絞る
+- -t, --tree | 木構造で表示
+@ kill | プロセスを終了
+- -9 | 強制終了(KILL)
+- -15 | 終了を要求(TERM)
+- -l | シグナルの一覧
+- -s <TERM,KILL,HUP,INT,STOP,CONT> | シグナル名
+@ pkill | 名前でプロセスを終了
+- -f, --full | コマンドライン全体と照合
+- -9 | 強制終了
+- -u, --euid <ユーザー> | ユーザーで絞る
+@ pgrep | 名前でPIDを探す
+- -f, --full | コマンドライン全体と照合
+- -l, --list-name | 名前も表示
+- -a, --list-full | コマンドラインも表示
+@ jobs | バックグラウンドのジョブ一覧
+- -l | PIDも表示
+@ nohup | ログアウト後も実行を続ける
+! nohup command > out.log 2>&1 & | ログを残して裏で実行
+@ watch | コマンドを定期実行
+- -n, --interval <秒> | 間隔
+- -d, --differences | 変化した部分を強調
+@ systemctl | systemdのサービスを管理
+- --user | ユーザーのサービスを対象にする
+- --no-pager | ページャーを使わない
+> status | 状態を表示
+> start | 開始
+> stop | 停止
+> restart | 再起動
+> reload | 設定を再読込
+> enable | 自動起動を有効化
+- --now | すぐに開始する
+> disable | 自動起動を無効化
+- --now | すぐに停止する
+> daemon-reload | ユニット定義を再読込
+> list-units | ユニットの一覧
+- --type <service,timer,socket,mount,target> | 種類
+- --state <running,failed,active,inactive> | 状態
+- --all | 停止中も表示
+> is-active | 動作中か調べる
+> cat | ユニット定義を表示
+@ journalctl | systemdのログを表示
+- -u, --unit <サービス> | サービスで絞る
+- -f, --follow | 追い続ける
+- -n, --lines <行数> | 行数
+- -r, --reverse | 新しい順
+- -b, --boot | 今回の起動以降
+- -k, --dmesg | カーネルのログ
+- -p, --priority <emerg,alert,crit,err,warning,notice,info,debug> | 重要度
+- --since <日時> | 開始日時(例 "1 hour ago")
+- --until <日時> | 終了日時
+- --no-pager | ページャーを使わない
+@ tar | アーカイブの作成・展開
+- -c, --create | 作成
+- -x, --extract | 展開
+- -t, --list | 中身を一覧
+- -v, --verbose | 経過を表示
+- -z, --gzip | gzip (.gz)
+- -j, --bzip2 | bzip2 (.bz2)
+- -J, --xz | xz (.xz)
+- -C, --directory <場所> | 作業ディレクトリ
+- --exclude <パターン> | 除外するもの
+- --strip-components <段数> | 先頭のディレクトリを省く
+- -f, --file <ファイル> | アーカイブ名(まとめて書くときは最後)
+! tar -czvf archive.tar.gz dir/ | 圧縮する
+! tar -xzvf archive.tar.gz | 展開する
+! tar -tzf archive.tar.gz | 中身を見る
+@ zip | zipで圧縮
+- -r | ディレクトリごと
+- -e | パスワードを付ける
+- -9 | 最大圧縮
+- -x <パターン> | 除外するもの
+! zip -r archive.zip dir/ | ディレクトリを圧縮
+@ unzip | zipを展開
+- -l | 中身を一覧
+- -d <場所> | 展開先
+- -o | 確認せず上書き
+- -n | 上書きしない
+- -q | 静かに実行
+@ gzip | gzipで圧縮
+- -d, --decompress | 展開
+- -k, --keep | 元のファイルを残す
+- -9, --best | 最大圧縮
+@ curl | URLにアクセス
+- -o, --output <ファイル> | 保存先
+- -O, --remote-name | URLの名前で保存
+- -L, --location | リダイレクトをたどる
+- -X, --request <GET,POST,PUT,PATCH,DELETE,HEAD> | メソッド
+- -H, --header <ヘッダー> | ヘッダーを追加
+- -d, --data <データ> | 本文を送る
+- -F, --form <名前=値> | フォームを送る
+- -I, --head | ヘッダーだけ取得
+- -i, --include | 応答ヘッダーも表示
+- -s, --silent | 進捗を表示しない
+- -S, --show-error | -s でもエラーは表示
+- -f, --fail | HTTPエラーで失敗させる
+- -v, --verbose | 通信の詳細
+- -u, --user <ユーザー:パスワード> | 認証
+- -k, --insecure | 証明書を検証しない(危険)
+- -m, --max-time <秒> | 制限時間
+- -x, --proxy <プロキシ> | プロキシ
+! curl -fsSL https://example.com -o file | 静かに保存
+! curl -X POST -H "Content-Type: application/json" -d '{"key":"value"}' https://example.com | JSONを送る
+@ wget | ファイルをダウンロード
+- -O, --output-document <ファイル> | 保存名
+- -P, --directory-prefix <場所> | 保存先
+- -c, --continue | 途中から再開
+- -q, --quiet | 静かに実行
+- -r, --recursive | 再帰的に取得
+- -b, --background | 裏で実行
+@ ssh | リモートに接続
+- -p <ポート> | ポート番号
+- -i <鍵ファイル> | 秘密鍵
+- -L <転送> | ローカル転送(例 8080:localhost:80)
+- -R <転送> | リモート転送
+- -D <ポート> | SOCKSプロキシ
+- -J <踏み台> | 踏み台を経由
+- -N | コマンドを実行しない(転送のみ)
+- -f | 裏で実行
+- -A | 認証エージェントを転送
+- -o <設定> | 設定を指定
+- -v | 詳しいログ
+! ssh user@host | 接続する
+! ssh -L 8080:localhost:80 user@host | ポート転送
+@ ssh-keygen | SSH鍵を作成
+- -t <ed25519,rsa,ecdsa> | 鍵の種類
+- -b <ビット数> | 鍵の長さ
+- -C <コメント> | コメント
+- -f <ファイル> | 保存先
+- -R <ホスト> | known_hostsから削除
+! ssh-keygen -t ed25519 -C "comment" | 鍵を作る
+@ ssh-copy-id | 公開鍵を登録
+- -i <鍵ファイル> | 公開鍵
+- -p <ポート> | ポート番号
+@ scp | SSHでファイルをコピー
+- -r | ディレクトリごと
+- -P <ポート> | ポート番号(大文字)
+- -i <鍵ファイル> | 秘密鍵
+- -p | 日時や権限を保つ
+- -C | 圧縮して転送
+! scp file user@host:/path/ | 送る
+! scp user@host:/path/file . | 受け取る
+@ rsync | 差分だけを同期
+- -a, --archive | 属性を保って再帰
+- -v, --verbose | 経過を表示
+- -z, --compress | 圧縮して転送
+- -n, --dry-run | 実際には行わず確認
+- -h, --human-readable | 読みやすい単位
+- -P | 進捗表示と再開
+- -e, --rsh <コマンド> | 接続コマンド
+- --delete | 送信元にないものを削除
+- --exclude <パターン> | 除外するもの
+! rsync -avzn src/ user@host:/dest/ | 同期内容を事前に確認
+! rsync -avz src/ user@host:/dest/ | 同期する
+@ ping | 疎通を確認
+- -c <回数> | 送信回数
+- -i <秒> | 間隔
+- -W <秒> | 待ち時間
+- -4 | IPv4
+- -6 | IPv6
+@ ip | ネットワーク設定
+- -br, -brief | 簡潔に表示
+- -4 | IPv4
+- -6 | IPv6
+> addr | IPアドレス
+> link | インターフェース
+> route | 経路
+> neigh | ARP/近隣テーブル
+@ ss | ソケットの一覧
+- -t, --tcp | TCP
+- -u, --udp | UDP
+- -l, --listening | 待ち受け中
+- -n, --numeric | 名前解決しない
+- -p, --processes | プロセスも表示
+- -a, --all | すべて
+! ss -tlnp | 待ち受けポートとプロセス
+@ dig | DNSを調べる
+- +short | 結果だけ
+- +trace | ルートからたどる
+- -x <IPアドレス> | 逆引き
+@ nc | TCP/UDP通信
+- -l | 待ち受ける
+- -v | 詳しく表示
+- -z | 接続確認だけ
+- -u | UDP
+- -w <秒> | 制限時間
+! nc -zv host 443 | ポートの開放を確認
+@ apt | パッケージ管理(Debian/Ubuntu)
+- -y, --yes | すべて「はい」
+> update | 一覧を更新
+> upgrade | 更新を適用
+- -y, --yes | すべて「はい」
+> install | インストール
+- -y, --yes | すべて「はい」
+- --no-install-recommends | 推奨パッケージを入れない
+- --reinstall | 再インストール
+> remove | 削除
+- -y, --yes | すべて「はい」
+> purge | 設定ごと削除
+> autoremove | 不要なものを削除
+> search | 検索
+> show | 詳細
+> list | 一覧
+- --installed | 導入済み
+- --upgradable | 更新可能
+@ dnf | パッケージ管理(Fedora/RHEL)
+- -y, --assumeyes | すべて「はい」
+> install | インストール
+> remove | 削除
+> upgrade | 更新
+> search | 検索
+> info | 詳細
+> list | 一覧
+@ pkg | パッケージ管理(Termux)
+- -y | すべて「はい」
+> install | インストール
+> upgrade | 更新
+> uninstall | 削除
+> search | 検索
+> list-installed | 導入済みの一覧
+@ git | バージョン管理
+- -C <場所> | 作業ディレクトリ
+- --version | バージョン
+> status | 状態を表示
+- -s, --short | 短い形式
+- -b, --branch | ブランチも表示
+> add | 変更をステージ
+- -A, --all | すべて
+- -p, --patch | 部分ごとに選ぶ
+- -u, --update | 追跡中のものだけ
+> commit | コミット
+- -m, --message <メッセージ> | メッセージ
+- -a, --all | 追跡中の変更をすべて含める
+- -v, --verbose | 差分を表示
+- --amend | 直前のコミットを修正
+- --no-edit | メッセージを変えない
+> push | リモートへ送る
+- -u, --set-upstream | 上流ブランチを設定
+- --force-with-lease | 他人の更新がなければ強制
+- --tags | タグも送る
+- -d, --delete | リモートのブランチを削除
+- -n, --dry-run | 実際には行わない
+! git push -u origin main | 上流を設定して送る
+> pull | 取得して統合
+- --rebase | リベースで統合
+- --ff-only | 早送りのみ
+> fetch | 取得だけ
+- -p, --prune | 消えたブランチを整理
+- -a, --all | 全リモート
+> clone | 複製
+- --depth <件数> | 履歴を浅くする
+- -b, --branch <ブランチ> | ブランチ
+- --recurse-submodules | サブモジュールも
+> switch | ブランチを切り替え
+- -c, --create | 作って切り替え
+> checkout | 切り替え・取り出し
+- -b <ブランチ> | 作って切り替え
+> branch | ブランチの操作
+- -a, --all | リモートも表示
+- -d, --delete | 削除(統合済み)
+- -D | 強制削除
+- -m, --move | 改名
+- -v, --verbose | 詳しく
+> merge | 統合
+- --no-ff | マージコミットを作る
+- --squash | 1つにまとめる
+- --abort | 中止
+- --continue | 続ける
+> rebase | リベース
+- -i, --interactive | 対話的に編集
+- --onto <基点> | 新しい基点
+- --continue | 続ける
+- --abort | 中止
+> log | 履歴
+- --oneline | 1行ずつ
+- --graph | グラフ
+- --all | 全ブランチ
+- -n, --max-count <件数> | 件数
+- -p, --patch | 差分も
+- --stat | 変更量
+- --author <名前> | 作者
+- --since <日時> | 開始日時
+! git log --oneline --graph --all | 全体をグラフ表示
+> diff | 差分
+- --staged | ステージ済みの差分
+- --stat | 変更量
+- --name-only | ファイル名だけ
+- -w, --ignore-all-space | 空白を無視
+> stash | 変更を退避
+! git stash push -u -m "message" | 未追跡も含めて退避
+! git stash pop | 戻して一覧から消す
+! git stash list | 一覧
+> reset | 位置を戻す
+- --soft | 変更をステージに残す
+- --mixed | 変更を作業ツリーに残す
+- --hard | 変更も破棄(注意)
+> restore | ファイルを元に戻す
+- --staged | ステージから外す
+- -s, --source <コミット> | 復元元
+> revert | 取り消すコミットを作る
+- --no-edit | メッセージを変えない
+> cherry-pick | 特定のコミットを取り込む
+> tag | タグ
+- -a, --annotate | 注釈付き
+- -m, --message <メッセージ> | メッセージ
+- -d, --delete | 削除
+> remote | リモート
+- -v, --verbose | URLも表示
+> show | 内容を表示
+- --stat | 変更量
+> blame | 行ごとの変更者
+- -L <範囲> | 行の範囲
+> init | 新規作成
+- -b, --initial-branch <ブランチ> | 最初のブランチ名
+> config | 設定
+- --global | ユーザー全体
+- --list | 一覧
+> clean | 未追跡ファイルを削除
+- -n, --dry-run | 対象を確認
+- -f, --force | 実行
+- -d | ディレクトリも
+@ docker | コンテナ管理
+> run | 起動
+- -d, --detach | 裏で実行
+- -i, --interactive | 標準入力を開く
+- -t, --tty | 端末を割り当て
+- --rm | 終了時に削除
+- -p, --publish <ホスト:コンテナ> | ポート公開
+- -v, --volume <ホスト:コンテナ> | マウント
+- -e, --env <名前=値> | 環境変数
+- --env-file <ファイル> | 環境変数ファイル
+- --name <名前> | 名前
+- --network <名前> | ネットワーク
+- --restart <no,always,on-failure,unless-stopped> | 再起動の方針
+- -w, --workdir <場所> | 作業ディレクトリ
+! docker run --rm -it ubuntu bash | 使い捨ての端末
+> ps | コンテナの一覧
+- -a, --all | 停止中も
+- -q, --quiet | IDだけ
+> images | イメージの一覧
+> build | イメージを作る
+- -t, --tag <名前:タグ> | 名前
+- -f, --file <ファイル> | Dockerfile
+- --no-cache | キャッシュを使わない
+- --build-arg <名前=値> | 引数
+- --platform <linux/amd64,linux/arm64> | 対象
+> exec | 実行中のコンテナで実行
+- -i, --interactive | 標準入力を開く
+- -t, --tty | 端末を割り当て
+- -u, --user <ユーザー> | ユーザー
+! docker exec -it container bash | 中に入る
+> logs | ログ
+- -f, --follow | 追い続ける
+- --tail <行数> | 末尾の行数
+- -t, --timestamps | 時刻を付ける
+> stop | 停止
+> start | 開始
+> restart | 再起動
+> rm | コンテナを削除
+- -f, --force | 強制
+- -v, --volumes | ボリュームも
+> rmi | イメージを削除
+> pull | イメージを取得
+> push | イメージを送る
+> inspect | 詳細
+> cp | ファイルをコピー
+> compose | 複数コンテナを管理
+! docker compose up -d | 裏で起動
+! docker compose down | 停止して削除
+! docker compose logs -f | ログを追う
+! docker compose ps | 一覧
+> system | 全体の管理
+! docker system df | 使用容量
+@ kubectl | Kubernetesを操作
+- -n, --namespace <名前空間> | 名前空間
+> get | 一覧
+- -n, --namespace <名前空間> | 名前空間
+- -A, --all-namespaces | 全名前空間
+- -o, --output <yaml,json,wide,name> | 形式
+- -w, --watch | 変化を監視
+- -l, --selector <ラベル> | ラベルで絞る
+> describe | 詳細
+> apply | 適用
+- -f, --filename <ファイル> | ファイル
+- -k, --kustomize <場所> | Kustomize
+> delete | 削除
+- -f, --filename <ファイル> | ファイル
+> logs | ログ
+- -f, --follow | 追い続ける
+- -c, --container <名前> | コンテナ
+- --tail <行数> | 末尾の行数
+- -p, --previous | 前回のコンテナ
+> exec | 中で実行
+- -i, --stdin | 標準入力
+- -t, --tty | 端末
+> port-forward | ポート転送
+> config | 接続設定
+@ npm | Node.jsのパッケージ管理
+> install | インストール
+- -D, --save-dev | 開発用
+- -g, --global | 全体
+> run | スクリプトを実行
+> ci | lockどおりに導入
+> test | テスト
+> start | 起動
+> update | 更新
+> uninstall | 削除
+> init | 新規作成
+- -y, --yes | 既定値で作る
+@ python3, python | Pythonを実行
+- -m <モジュール> | モジュールを実行
+- -c <コード> | コードを実行
+- -i | 実行後に対話
+- -u | 出力をためない
+- -V, --version | バージョン
+! python3 -m venv .venv | 仮想環境を作る
+! python3 -m http.server 8000 | 簡易Webサーバー
+@ pip, pip3 | Pythonのパッケージ管理
+> install | インストール
+- -r, --requirement <ファイル> | 一覧から
+- -U, --upgrade | 更新
+- -e, --editable <場所> | 編集可能な形で
+> uninstall | 削除
+> list | 一覧
+> freeze | 版付きの一覧
+> show | 詳細
+@ vim, vi | エディター
+- -R | 読み取り専用
+- -d | 差分表示
+- -O | 左右に並べて開く
+@ nano | かんたんなエディター
+- -l, --linenumbers | 行番号
+- -v, --view | 読み取り専用
+@ crontab | 定期実行の設定
+- -e | 編集
+- -l | 一覧
+- -r | すべて削除(注意)
+- -u <ユーザー> | ユーザー
+@ tmux | 端末を多重化
+> new | 新しいセッション
+- -s <名前> | 名前
+- -d | 接続しない
+> attach | 接続
+- -t <名前> | 対象
+> ls | 一覧
+> kill-session | 終了
+- -t <名前> | 対象
+@ echo | 文字列を表示
+- -n | 改行しない
+- -e | エスケープを解釈
+@ printf | 書式を指定して表示
+@ export | 環境変数を設定
+- -p | 一覧
+- -n | 解除
+! export PATH="$PATH:$HOME/bin" | PATHに追加
+@ env | 環境変数の一覧
+@ alias | 別名を設定
+! alias ll='ls -lah' | 別名を作る
+@ source | スクリプトを現在のシェルで実行
+@ which | コマンドの場所
+- -a | すべて
+@ man | マニュアル
+- -k <語> | 検索
+@ history | コマンド履歴
+- -c | 消去
+@ clear | 画面を消去
+@ exit | 終了
+@ date | 日時を表示
+- -u, --utc | 協定世界時
+- -d, --date <日時> | 指定した日時
+- -I, --iso-8601 | ISO形式
+! date "+%Y-%m-%d %H:%M:%S" | 書式を指定
+@ whoami | 現在のユーザー名
+@ id | ユーザーとグループのID
+- -u, --user | ユーザーID
+- -g, --group | グループID
+@ uname | システム情報
+- -a, --all | すべて
+- -r, --kernel-release | カーネルの版
+- -m, --machine | CPUの種類
+@ uptime | 稼働時間と負荷
+- -p, --pretty | 読みやすく
+@ useradd | ユーザーを追加
+- -m, --create-home | ホームを作る
+- -s, --shell <シェル> | ログインシェル
+- -G, --groups <グループ> | 追加グループ
+@ usermod | ユーザーを変更
+- -a, --append | グループを追加(-Gと併用)
+- -G, --groups <グループ> | グループ
+- -s, --shell <シェル> | ログインシェル
+! usermod -aG docker user | グループに追加
+@ passwd | パスワードを変更
+@ mount | ファイルシステムをマウント
+- -t, --types <ext4,xfs,vfat,nfs,cifs> | 種類
+- -o, --options <オプション> | オプション
+@ umount | マウントを解除
+- -l, --lazy | 使用後に解除
+@ lsblk | ディスクの一覧
+- -f, --fs | ファイルシステムも
+@ lsof | 開かれているファイル
+- -i <:ポート> | ネットワーク
+- -p <PID> | プロセス
+- -u <ユーザー> | ユーザー
+! lsof -i :8080 | ポートを使うプロセス
+@ jq | JSONを処理
+- -r, --raw-output | 引用符を付けない
+- -c, --compact-output | 1行で
+- -s, --slurp | 全体を配列に
+! jq '.items[].name' file.json | 値を取り出す
+@ base64 | Base64変換
+- -d, --decode | 復号
+- -w, --wrap <文字数> | 折り返し
+@ sha256sum | SHA-256を計算
+- -c, --check | 照合
+@ openssl | 暗号ツール
+! openssl rand -base64 32 | ランダムな文字列
+! openssl x509 -in cert.pem -noout -text | 証明書を表示
+@ reboot | 再起動
+@ shutdown | 電源を切る
+- -h | 停止
+- -r | 再起動
+- -c | 予約を取消
+! shutdown -h now | すぐに停止

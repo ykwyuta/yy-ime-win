@@ -1,0 +1,106 @@
+<Window x:Class="YyIme.Panel"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="YY IME" Width="780" Height="570" MinWidth="660" MinHeight="500"
+ WindowStartupLocation="CenterScreen" Background="#F2F8F6" FontFamily="Yu Gothic UI" FontSize="14"
+ Closing="WindowClosing" PreviewKeyDown="WindowKeyDown" Language="ja-JP">
+  <DockPanel Margin="22,16,22,16">
+    <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock Text="YY IME" FontWeight="Bold" FontSize="26" Foreground="{StaticResource Accent}"/>
+      <TextBlock Grid.Column="1" Text="Ctrl+Alt+K  選択テキストを調べる" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+    </Grid>
+    <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="0,10,0,0" TextWrapping="Wrap"
+      Foreground="{StaticResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+    <TabControl x:Name="Tabs" SelectionChanged="TabChanged" Background="White" BorderBrush="{StaticResource Line}">
+      <TabItem x:Name="CommandTab" Header="コマンド" Padding="14,6">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
+          <TextBlock Style="{StaticResource FieldLabel}" Text="コマンド行"/>
+          <DockPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12">
+            <ComboBox x:Name="Shell" DockPanel.Dock="Left" Width="122" Margin="0,0,8,0" SelectedIndex="0"
+              AutomationProperties.Name="シェル" SelectionChanged="RefreshCommands">
+              <ComboBoxItem Content="PowerShell"/><ComboBoxItem Content="Linux"/>
+            </ComboBox>
+            <TextBox x:Name="CommandQuery" TextChanged="RefreshCommands" MaxLength="4096" InputMethod.IsInputMethodEnabled="False"
+              AutomationProperties.Name="コマンド行" ToolTip="Get-ChildItem -Re や git status など"/>
+          </DockPanel>
+          <ListBox Grid.Row="2" x:Name="CommandResults" SelectionChanged="CommandSelected"/>
+          <ScrollViewer Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="CommandHeading" FontFamily="Consolas, Yu Gothic UI" FontSize="17" FontWeight="Bold" TextWrapping="Wrap"/>
+              <TextBlock x:Name="CommandDetail" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+          </ScrollViewer>
+          <WrapPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,12,0,0">
+            <Button x:Name="ApplyCommand" Content="コマンド行に補完" Click="CompleteCommand"/>
+            <Button Content="コマンド行をコピー" Click="CopyCommand"/>
+            <Button Content="コマンド行を挿入" Click="InsertCommand"/>
+          </WrapPanel>
+        </Grid>
+      </TabItem>
+      <TabItem x:Name="WordTab" Header="英単語" Padding="14,6">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="4*"/><ColumnDefinition Width="7*"/></Grid.ColumnDefinitions>
+          <TextBlock Style="{StaticResource FieldLabel}" Text="英単語・熟語"/>
+          <TextBox x:Name="WordQuery" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12" MaxLength="300"
+            InputMethod.IsInputMethodEnabled="False" TextChanged="RefreshWords" AutomationProperties.Name="英単語・熟語"/>
+          <ListBox Grid.Row="2" x:Name="WordResults" SelectionChanged="WordSelected"/>
+          <ScrollViewer Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="WordHeading" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+              <TextBlock x:Name="WordDetail" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+      <TabItem x:Name="SnippetTab" Header="定型文" Padding="14,6">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="4*"/><ColumnDefinition Width="7*"/></Grid.ColumnDefinitions>
+          <ComboBox x:Name="SourceKind" SelectedIndex="0" Margin="0,0,8,8" SelectionChanged="SnippetSourceChanged"
+            AutomationProperties.Name="定型文の種類">
+            <ComboBoxItem Content="日本語の例文"/><ComboBoxItem Content="英語の例文"/>
+            <ComboBoxItem Content="マイ定型文"/><ComboBoxItem Content="暗号化定型文"/>
+          </ComboBox>
+          <ComboBox x:Name="Category" Grid.Column="1" Margin="0,0,0,8" SelectionChanged="CategoryChanged"
+            AutomationProperties.Name="カテゴリで絞り込む"/>
+          <ListBox x:Name="SnippetResults" Grid.Row="1" SelectionChanged="SnippetSelected"/>
+          <Grid Grid.Row="1" Grid.Column="1" Margin="14,0,0,0">
+            <Grid x:Name="SnippetEditor">
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+              <TextBox x:Name="SnippetTitle" MaxLength="100" Margin="0,0,0,5" AutomationProperties.Name="題名" ToolTip="題名"/>
+              <TextBox x:Name="SnippetCategory" Grid.Row="1" MaxLength="60" Margin="0,0,0,5" AutomationProperties.Name="カテゴリ" ToolTip="カテゴリ"/>
+              <TextBox x:Name="SnippetText" Grid.Row="2" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="12000"
+                VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="本文"/>
+            </Grid>
+            <StackPanel x:Name="UnlockControls" Visibility="Collapsed" VerticalAlignment="Center">
+              <TextBlock x:Name="VaultLabel" Style="{StaticResource FieldLabel}" TextWrapping="Wrap"/>
+              <PasswordBox x:Name="Password" MaxLength="256" Margin="0,0,0,7" Padding="8,5" AutomationProperties.Name="パスワード"/>
+              <PasswordBox x:Name="PasswordAgain" MaxLength="256" Margin="0,0,0,7" Padding="8,5" AutomationProperties.Name="パスワードの確認"/>
+              <Button x:Name="UnlockButton" HorizontalAlignment="Left" Content="解錠" Click="UnlockVault"/>
+            </StackPanel>
+          </Grid>
+          <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0">
+            <Button x:Name="NewSnippet" Content="新規" Click="StartSnippet"/>
+            <Button x:Name="SaveSnippet" Content="保存" Click="StoreSnippet"/>
+            <Button x:Name="DeleteSnippet" Content="削除" Click="RemoveSnippet"/>
+            <Button x:Name="InsertSnippet" Content="本文を挿入" Click="WriteSnippet"/>
+            <Button x:Name="CopySnippet" Content="本文をコピー" Click="CopySnippetText"/>
+            <Button x:Name="LockButton" Content="施錠" Click="LockVault" Visibility="Collapsed"/>
+          </WrapPanel>
+        </Grid>
+      </TabItem>
+      <TabItem Header="設定" Padding="14,6">
+        <StackPanel Margin="14">
+          <WrapPanel>
+            <Button Content="変換学習を消去" Click="ClearHistory"/>
+            <Button Content="ライセンス" Click="ShowLicense"/>
+          </WrapPanel>
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

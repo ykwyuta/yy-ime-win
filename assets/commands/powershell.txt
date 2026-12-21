@@ -1,0 +1,382 @@
+# 書式は linux.txt と同じ
+@ Get-ChildItem, ls, dir, gci | ファイルの一覧を表示
+- -Path <パス> | 対象の場所
+- -Filter <パターン> | 名前で絞る(高速)
+- -Recurse | サブフォルダーも
+- -Force | 隠しファイルも
+- -File | ファイルだけ
+- -Directory | フォルダーだけ
+- -Name | 名前だけ
+- -Depth <深さ> | 深さの上限
+- -Include <パターン> | 含めるもの
+- -Exclude <パターン> | 除くもの
+- -Hidden | 隠しファイルだけ
+! Get-ChildItem -Recurse -Filter *.log | 再帰的に探す
+@ Set-Location, cd, sl | フォルダーを移動
+- -Path <パス> | 移動先
+@ Get-Location, pwd, gl | 現在のフォルダーを表示
+@ Copy-Item, cp, copy | コピー
+- -Path <パス> | 元
+- -Destination <パス> | 先
+- -Recurse | フォルダーごと
+- -Force | 強制
+- -WhatIf | 実際には行わず確認
+- -Confirm | 確認する
+@ Move-Item, mv, move | 移動
+- -Path <パス> | 元
+- -Destination <パス> | 先
+- -Force | 強制
+- -WhatIf | 実際には行わず確認
+@ Remove-Item, rm, del, ri | 削除(元に戻せない)
+- -Path <パス> | 対象
+- -Recurse | フォルダーごと
+- -Force | 強制
+- -WhatIf | 実際には行わず確認
+- -Confirm | 確認する
+@ Rename-Item, ren | 名前を変更
+- -Path <パス> | 対象
+- -NewName <名前> | 新しい名前
+- -WhatIf | 実際には行わず確認
+@ New-Item, ni | ファイルやフォルダーを作成
+- -Path <パス> | 場所
+- -ItemType <File,Directory,SymbolicLink,Junction,HardLink> | 種類
+- -Name <名前> | 名前
+- -Value <値> | 内容・リンク先
+- -Force | 強制
+! New-Item -ItemType Directory -Path folder | フォルダーを作る
+@ Get-Item, gi | 項目の情報
+- -Path <パス> | 対象
+- -Force | 隠し項目も
+@ Test-Path | 存在するか調べる
+- -Path <パス> | 対象
+- -PathType <Any,Container,Leaf> | 種類
+@ Resolve-Path | パスを解決
+@ Join-Path | パスを連結
+- -Path <パス> | 親
+- -ChildPath <パス> | 子
+@ Split-Path | パスを分割
+- -Parent | 親
+- -Leaf | 末尾
+- -Extension | 拡張子
+@ Get-Content, cat, type, gc | ファイルの内容を表示
+- -Path <パス> | 対象
+- -Tail <行数> | 末尾の行数
+- -TotalCount <行数> | 先頭の行数
+- -Wait | 追記を表示し続ける
+- -Raw | 1つの文字列として
+- -Encoding <utf8,ascii,unicode,default,oem> | 文字コード
+! Get-Content app.log -Tail 50 -Wait | ログを監視
+@ Set-Content, sc | ファイルに書き込む(上書き)
+- -Path <パス> | 対象
+- -Value <内容> | 内容
+- -Encoding <utf8,ascii,unicode,default,oem> | 文字コード
+- -NoNewline | 改行を付けない
+@ Add-Content, ac | ファイルに追記
+- -Path <パス> | 対象
+- -Value <内容> | 内容
+- -Encoding <utf8,ascii,unicode,default,oem> | 文字コード
+@ Out-File | 出力をファイルに保存
+- -FilePath <パス> | 保存先
+- -Encoding <utf8,ascii,unicode,default,oem> | 文字コード
+- -Append | 追記
+- -Width <文字数> | 1行の幅
+@ Select-String, sls | 文字列を検索
+- -Pattern <パターン> | 正規表現
+- -Path <パス> | 対象
+- -SimpleMatch | 正規表現を使わない
+- -CaseSensitive | 大文字小文字を区別
+- -Context <行数> | 前後の行も
+- -NotMatch | 一致しない行
+- -List | ファイルごとに最初の1件
+! Select-String -Path *.log -Pattern "error" | ログを検索
+@ Where-Object, where | 条件で絞る
+- -Property <プロパティ> | プロパティ
+- -EQ | 等しい
+- -Like <パターン> | ワイルドカード
+- -Match <パターン> | 正規表現
+! Where-Object { $_.Name -like "*test*" } | 名前で絞る
+@ ForEach-Object, foreach | 1件ずつ処理
+- -Process <処理> | 処理
+- -Begin <処理> | 最初の処理
+- -End <処理> | 最後の処理
+- -Parallel <処理> | 並列に処理(PowerShell 7)
+- -ThrottleLimit <並列数> | 並列数
+! ForEach-Object { $_.Name } | 名前を取り出す
+@ Select-Object, select | 項目や件数を選ぶ
+- -Property <プロパティ> | 項目
+- -First <件数> | 先頭
+- -Last <件数> | 末尾
+- -Skip <件数> | 飛ばす
+- -Unique | 重複を除く
+- -ExpandProperty <プロパティ> | 値だけ取り出す
+@ Sort-Object, sort | 並べ替え
+- -Property <プロパティ> | 基準
+- -Descending | 降順
+- -Unique | 重複を除く
+@ Group-Object, group | グループ化
+- -Property <プロパティ> | 基準
+- -NoElement | 要素を省く
+@ Measure-Object, measure | 件数や合計を求める
+- -Property <プロパティ> | 対象
+- -Sum | 合計
+- -Average | 平均
+- -Maximum | 最大
+- -Minimum | 最小
+- -Line | 行数
+- -Word | 単語数
+@ Format-Table, ft | 表形式で表示
+- -Property <プロパティ> | 項目
+- -AutoSize | 幅を自動調整
+- -Wrap | 折り返す
+- -GroupBy <プロパティ> | まとめる項目
+@ Format-List, fl | リスト形式で表示
+- -Property <プロパティ> | 項目(* で全部)
+@ Get-Member, gm | プロパティとメソッドを調べる
+- -MemberType <Property,Method,Event,NoteProperty> | 種類
+- -Name <名前> | 名前
+@ Compare-Object, diff | 2つを比較
+- -ReferenceObject <基準> | 基準
+- -DifferenceObject <対象> | 対象
+- -IncludeEqual | 同じものも
+@ Get-Process, ps, gps | プロセスの一覧
+- -Name <名前> | 名前
+- -Id <PID> | PID
+- -IncludeUserName | ユーザー名も
+! Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 | CPU使用の多い順
+@ Stop-Process, kill, spps | プロセスを終了
+- -Name <名前> | 名前
+- -Id <PID> | PID
+- -Force | 強制
+- -WhatIf | 実際には行わず確認
+@ Start-Process, start, saps | プログラムを起動
+- -FilePath <パス> | プログラム
+- -ArgumentList <引数> | 引数
+- -Verb <RunAs,Open,Edit,Print> | 操作(RunAsで管理者)
+- -Wait | 終了を待つ
+- -NoNewWindow | 新しい窓を開かない
+- -WorkingDirectory <パス> | 作業フォルダー
+- -WindowStyle <Normal,Hidden,Minimized,Maximized> | 窓の状態
+- -PassThru | プロセスを返す
+! Start-Process powershell -Verb RunAs | 管理者で開く
+@ Get-Service, gsv | サービスの一覧
+- -Name <名前> | 名前
+- -DisplayName <表示名> | 表示名
+@ Start-Service | サービスを開始
+- -Name <名前> | 名前
+@ Stop-Service | サービスを停止
+- -Name <名前> | 名前
+- -Force | 依存するものも
+@ Restart-Service | サービスを再起動
+- -Name <名前> | 名前
+- -Force | 依存するものも
+@ Set-Service | サービスを設定
+- -Name <名前> | 名前
+- -StartupType <Automatic,Manual,Disabled> | 起動方法
+- -Status <Running,Stopped,Paused> | 状態
+@ Get-WinEvent | イベントログを読む
+- -LogName <System,Application,Security> | ログ名
+- -MaxEvents <件数> | 件数
+- -FilterHashtable <条件> | 条件
+- -Oldest | 古い順
+! Get-WinEvent -LogName System -MaxEvents 20 | 最近の20件
+@ Get-Help, help, man | ヘルプ
+- -Name <名前> | 対象
+- -Examples | 使用例
+- -Full | すべて
+- -Online | Webで開く
+- -Parameter <名前> | パラメーター
+@ Get-Command, gcm | コマンドを探す
+- -Name <名前> | 名前
+- -Module <モジュール> | モジュール
+- -Verb <動詞> | 動詞
+- -Noun <名詞> | 名詞
+- -CommandType <Cmdlet,Function,Alias,Application> | 種類
+@ Get-Alias, gal | 別名を調べる
+- -Name <名前> | 別名
+- -Definition <コマンド> | コマンドから探す
+@ Set-Alias, sal | 別名を設定
+- -Name <名前> | 別名
+- -Value <コマンド> | コマンド
+@ Get-History, h | コマンド履歴
+- -Count <件数> | 件数
+@ Clear-Host, cls, clear | 画面を消去
+@ Write-Output, echo | 値を出力
+@ Write-Host | 画面に表示
+- -ForegroundColor <Red,Green,Yellow,Blue,Cyan,Magenta,White,Gray> | 文字色
+- -BackgroundColor <Red,Green,Yellow,Blue,Cyan,Magenta,White,Black> | 背景色
+- -NoNewline | 改行しない
+@ Read-Host | 入力を受け取る
+- -Prompt <文字列> | 案内文
+- -AsSecureString | 伏せ字で入力
+@ Invoke-WebRequest, iwr, curl, wget | URLにアクセス
+- -Uri <URL> | URL
+- -Method <Get,Post,Put,Patch,Delete,Head> | メソッド
+- -Headers <ヘッダー> | ヘッダー
+- -Body <本文> | 本文
+- -ContentType <種類> | 本文の種類
+- -OutFile <パス> | 保存先
+- -UseBasicParsing | IEの解析を使わない
+- -TimeoutSec <秒> | 制限時間
+- -Credential <資格情報> | 認証
+@ Invoke-RestMethod, irm | REST APIを呼ぶ
+- -Uri <URL> | URL
+- -Method <Get,Post,Put,Patch,Delete,Head> | メソッド
+- -Headers <ヘッダー> | ヘッダー
+- -Body <本文> | 本文
+- -ContentType <種類> | 本文の種類
+- -TimeoutSec <秒> | 制限時間
+@ Test-NetConnection, tnc | 接続を確認
+- -ComputerName <ホスト> | ホスト
+- -Port <ポート> | ポート番号
+- -TraceRoute | 経路を調べる
+- -InformationLevel <Quiet,Detailed> | 詳しさ
+! Test-NetConnection example.com -Port 443 | ポートの開放を確認
+@ Test-Connection | ping
+- -Count <回数> | 回数
+- -Quiet | 結果を真偽値で
+@ Resolve-DnsName | DNSを調べる
+- -Name <名前> | 名前
+- -Type <A,AAAA,MX,TXT,NS,CNAME,PTR> | 種類
+- -Server <サーバー> | DNSサーバー
+@ Get-NetIPAddress | IPアドレス
+- -AddressFamily <IPv4,IPv6> | 種類
+- -InterfaceAlias <名前> | インターフェース
+@ Get-NetTCPConnection | TCP接続の一覧
+- -LocalPort <ポート> | ローカルのポート
+- -State <Listen,Established,TimeWait> | 状態
+@ Get-NetAdapter | ネットワークアダプター
+@ Get-NetFirewallRule | ファイアウォール規則
+- -DisplayName <名前> | 表示名
+- -Enabled <True,False> | 有効か
+@ Enter-PSSession | リモートに接続
+- -ComputerName <ホスト> | ホスト
+- -Credential <資格情報> | 認証
+- -HostName <ホスト> | SSHの接続先
+- -UserName <ユーザー> | SSHのユーザー
+@ Invoke-Command, icm | リモートなどで実行
+- -ComputerName <ホスト> | ホスト
+- -ScriptBlock <処理> | 処理
+- -Credential <資格情報> | 認証
+- -ArgumentList <引数> | 引数
+- -AsJob | ジョブとして
+@ Get-ExecutionPolicy | 実行ポリシーを表示
+- -List | 範囲ごと
+@ Set-ExecutionPolicy | 実行ポリシーを変更
+- -ExecutionPolicy <RemoteSigned,AllSigned,Restricted,Unrestricted,Bypass,Undefined> | ポリシー
+- -Scope <Process,CurrentUser,LocalMachine> | 範囲
+! Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser | 自作スクリプトを許可
+@ Get-Module, gmo | モジュールの一覧
+- -ListAvailable | 導入済みすべて
+- -Name <名前> | 名前
+@ Import-Module, ipmo | モジュールを読み込む
+- -Name <名前> | 名前
+- -Force | 読み込み直す
+@ Install-Module | モジュールを導入
+- -Name <名前> | 名前
+- -Scope <CurrentUser,AllUsers> | 範囲
+- -RequiredVersion <版> | 版
+- -Force | 強制
+@ Update-Module | モジュールを更新
+- -Name <名前> | 名前
+@ Find-Module | モジュールを探す
+- -Name <名前> | 名前
+@ ConvertTo-Json | JSONに変換
+- -Depth <深さ> | 深さ
+- -Compress | 1行で
+@ ConvertFrom-Json | JSONを読み取る
+@ Import-Csv, ipcsv | CSVを読み込む
+- -Path <パス> | 対象
+- -Delimiter <区切り> | 区切り文字
+- -Encoding <utf8,ascii,unicode,default,oem> | 文字コード
+- -Header <列名> | 列名
+@ Export-Csv, epcsv | CSVに保存
+- -Path <パス> | 保存先
+- -NoTypeInformation | 型情報を付けない
+- -Encoding <utf8,ascii,unicode,default,oem> | 文字コード
+- -Append | 追記
+@ Compress-Archive | zipに圧縮
+- -Path <パス> | 対象
+- -DestinationPath <パス> | 保存先
+- -Force | 上書き
+- -Update | 更新
+@ Expand-Archive | zipを展開
+- -Path <パス> | 対象
+- -DestinationPath <パス> | 展開先
+- -Force | 上書き
+@ Get-FileHash | ハッシュを計算
+- -Path <パス> | 対象
+- -Algorithm <SHA256,SHA1,SHA384,SHA512,MD5> | 種類
+@ Get-Acl | アクセス権を表示
+- -Path <パス> | 対象
+@ Get-Date | 日時を表示
+- -Format <書式> | 書式
+! Get-Date -Format "yyyy-MM-dd HH:mm:ss" | 書式を指定
+@ Start-Sleep, sleep | 待つ
+- -Seconds <秒> | 秒
+- -Milliseconds <ミリ秒> | ミリ秒
+@ Start-Job, sajb | 裏で実行
+- -ScriptBlock <処理> | 処理
+- -Name <名前> | 名前
+@ Get-Job, gjb | ジョブの一覧
+@ Receive-Job, rcjb | ジョブの結果
+- -Id <ID> | ID
+- -Keep | 結果を残す
+- -Wait | 終了を待つ
+@ Get-PSDrive | ドライブの一覧
+- -PSProvider <FileSystem,Registry,Environment> | 種類
+@ Get-Volume | ボリュームの空き容量
+@ Get-Disk | ディスクの一覧
+@ Get-CimInstance, gcim | システム情報(WMI)
+- -ClassName <Win32_OperatingSystem,Win32_ComputerSystem,Win32_Processor,Win32_LogicalDisk,Win32_BIOS,Win32_Process> | クラス
+- -Filter <条件> | 条件
+- -ComputerName <ホスト> | ホスト
+@ Get-ComputerInfo | PCの情報
+- -Property <プロパティ> | 項目
+@ Restart-Computer | 再起動
+- -Force | 強制
+- -ComputerName <ホスト> | ホスト
+- -WhatIf | 実際には行わず確認
+@ Stop-Computer | 電源を切る
+- -Force | 強制
+- -WhatIf | 実際には行わず確認
+@ Get-ItemProperty, gp | レジストリの値などを表示
+- -Path <パス> | 対象
+- -Name <名前> | 名前
+@ Set-ItemProperty, sp | レジストリの値などを設定
+- -Path <パス> | 対象
+- -Name <名前> | 名前
+- -Value <値> | 値
+@ Get-Variable, gv | 変数の一覧
+- -Name <名前> | 名前
+@ Get-Clipboard, gcb | クリップボードを取得
+@ Set-Clipboard, scb | クリップボードへコピー
+@ Get-Credential | 資格情報の入力を求める
+- -UserName <ユーザー> | ユーザー
+- -Message <文字列> | 案内文
+@ winget | Windowsのパッケージ管理
+> install | インストール
+- --id <ID> | IDで指定
+- -e, --exact | 完全一致
+- -s, --source <winget,msstore> | 入手元
+- --scope <user,machine> | 範囲
+> search | 検索
+> upgrade | 更新
+- --all | すべて
+- --id <ID> | IDで指定
+> uninstall | 削除
+> list | 一覧
+> show | 詳細
+@ wsl | Linuxサブシステム
+- -l, --list | 一覧
+- -v, --verbose | 詳しく
+- -d, --distribution <名前> | ディストリビューション
+- --install | 導入
+- --shutdown | 停止
+- --update | 更新
+! wsl -l -v | 状態の一覧
+@ ipconfig | IP設定
+- /all | 詳しく
+- /flushdns | DNSキャッシュを消去
+- /release | 解放
+- /renew | 更新
+@ exit | 終了

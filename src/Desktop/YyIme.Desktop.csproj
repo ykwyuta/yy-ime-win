@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <YyDesktopFramework Condition="'$(YyDesktopFramework)' == ''">net10.0-windows</YyDesktopFramework>
+    <TargetFramework>$(YyDesktopFramework)</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>YYIme.Desktop</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../assets/commands/*.txt" Link="assets/commands/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../assets/words.tsv;../../assets/phrases.txt;../../assets/licenses.txt" Link="assets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
