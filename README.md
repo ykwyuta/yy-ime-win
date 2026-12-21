@@ -2,6 +2,8 @@
 
 物理キーボード向けの日本語 IME と、入力中に参照できる検索パネルです。Windows x64 用です。日本語入力には Windows の Text Services Framework（TSF）を使い、検索パネルは通知領域から開けます。
 
+[Rust 版のビルド・導入手順](rust/README.md)も用意しています。
+
 ## 日本語入力
 
 Windows の日本語キーボードに **YY IME** を追加して、**Win+Space** で選びます。Android 版と同じ Mozc 由来の辞書と、技術用語・作品・人名・地名の独自語彙が入っています。変換と学習は端末内で行います。
@@ -53,6 +55,10 @@ dotnet run --project tools/checks
 ```
 
 ネイティブの確認では、ローマ字、文変換、部分変換、予測と、両ビット数の DLL の COM クラス生成を確かめます。デスクトップ側ではパイプを含むコマンド補完、英単語、例文、暗号化定型文の保存・解錠を確かめます。
+
+### GitHub Actions
+
+`master` へのプッシュと `master` を対象にするプルリクエストで、Windows 上のビルドとテストを実行します。C++/.NET 版と Rust 版の両方で、検索パネルと x64・x86 の IME DLL をビルドします。ワークフローは GitHub の Actions タブから手動でも実行できます。[Windows CI](.github/workflows/ci.yml)
 
 ## データの場所
 
