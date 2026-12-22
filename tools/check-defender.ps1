@@ -4,6 +4,7 @@ param([Parameter(Mandatory)][string[]]$Path)
 
 $ErrorActionPreference = 'Stop'
 $platform = Get-ChildItem "$env:ProgramData/Microsoft/Windows Defender/Platform/*/MpCmdRun.exe" -ErrorAction SilentlyContinue |
+    Where-Object { $_.Directory.Name -match '^\d+(\.\d+){1,3}(-|$)' } |
     Sort-Object { [version]($_.Directory.Name -replace '-.*$') } | Select-Object -Last 1
 $scanner = if ($platform) { $platform.FullName } else { "$env:ProgramFiles/Windows Defender/MpCmdRun.exe" }
 if (-not (Test-Path -LiteralPath $scanner)) { throw 'Microsoft Defender が見つかりません。' }
