@@ -41,6 +41,12 @@ C++/.NET 版と Rust 版は同じ IME の動作(全アプリへの読み込み�
 2. **Microsoft に誤検知として報告する**。自分でビルドした DLL を [Microsoft Security Intelligence](https://www.microsoft.com/wdsi/filesubmission) に「Software developer」として送ります。検出名と定義のバージョンも記入します。判定が変わったら Defender の定義を更新します。再ビルドしてハッシュが変わると、再び検出されることがあります。
 3. **配布するなら署名する**。信頼された認証局のコード署名証明書を証明書ストアに入れ、`.\rust\build.ps1 -CertificateThumbprint <拇印>` でビルドすると、DLL とパネルにタイムスタンプ付きで署名します。同じ発行元で署名を続けると評価を蓄積できます。自己署名証明書では評価の改善は期待できません。
 
+x86 の DLL だけが隔離される場合は、解決するまで x64 だけを登録できます。64 ビットアプリでは通常どおり使えますが、32 ビットアプリでは使えません。
+
+```powershell
+.\tools\ime-registration.ps1 -Action Install -Rust -X64Only
+```
+
 Defender の無効化やフォルダー全体の除外は勧めません。出所を確認できる自分のビルドだけを「保護の履歴」から個別に許可してください。
 
 ## 保存先・確認

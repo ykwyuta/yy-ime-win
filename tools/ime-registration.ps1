@@ -1,5 +1,5 @@
 #Requires -RunAsAdministrator
-param([Parameter(Mandatory)][ValidateSet('Install', 'Uninstall')][string]$Action, [switch]$Rust)
+param([Parameter(Mandatory)][ValidateSet('Install', 'Uninstall')][string]$Action, [switch]$Rust, [switch]$X64Only)
 
 $ErrorActionPreference = 'Stop'
 if (-not [Environment]::Is64BitProcess -or
@@ -31,6 +31,7 @@ function Invoke-Registration($target, [bool]$remove) {
 }
 
 if ($Action -eq 'Install') {
+    if ($X64Only) { $targets = @($targets | Where-Object { $_.Architecture -eq 'x64' }) }
     foreach ($target in $targets) {
         foreach ($name in $binary, 'dictionary.bin') {
             $path = Join-Path $source "$($target.Architecture)/$name"
@@ -56,6 +57,7 @@ if ($Action -eq 'Install') {
         throw
     }
     Write-Output "$displayName を登録しました。Windows の日本語キーボード一覧から追加してください。"
+    if ($X64Only) { Write-Warning '32 ビットアプリ用の DLL は登録していません。32 ビットアプリではこの IME を使えません。' }
 }
 else {
     foreach ($target in $targets) {
