@@ -1,5 +1,6 @@
 #![allow(non_snake_case)]
 
+mod mapping;
 mod service;
 
 use std::ffi::c_void;

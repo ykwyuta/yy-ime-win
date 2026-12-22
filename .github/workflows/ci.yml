@@ -60,6 +60,16 @@ jobs:
         run: cargo fmt --all --check
       - name: Build the desktop panel and both TSF DLLs
         run: ./rust/build.ps1
+      - name: Check version resources and runtime dependencies
+        run: |
+          foreach ($file in Get-ChildItem out/rust -Recurse -Include *.dll, *.exe) {
+              if ($file.VersionInfo.ProductName -ne 'YY IME (Rust)') { throw "No version resource: $file" }
+              $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($file))
+              if ($text -match '(?i)vcruntime\d+\.dll') { throw "Dynamic CRT dependency: $file" }
+              '{0}: {1} bytes, VirtualProtect={2}' -f $file, $file.Length, $text.Contains('VirtualProtect')
+          }
+      - name: Scan the Rust binaries with Microsoft Defender
+        run: ./tools/check-defender.ps1 -Path out/rust/ime/x64/yy_ime_rust.dll, out/rust/ime/x86/yy_ime_rust.dll, out/rust/panel/yy-ime-panel.exe
       - name: Test Rust workspace on x64
         working-directory: rust
         run: cargo test --release --locked --workspace --target x86_64-pc-windows-msvc

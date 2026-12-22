@@ -1,0 +1,3 @@
+# C++ 版の /MT と同様に CRT を静的リンクし、IME を読み込む全アプリで VC++ ランタイムを不要にする。
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

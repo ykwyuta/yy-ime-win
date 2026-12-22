@@ -1,9 +1,7 @@
 use super::{HISTORY, Lifetime, dictionary_path, guard, wide};
-use memmap2::{Mmap, MmapOptions};
+use crate::mapping::Mapping;
 use std::cell::{Cell, RefCell};
-use std::fs::OpenOptions;
 use std::mem::ManuallyDrop;
-use std::os::windows::fs::OpenOptionsExt;
 use std::rc::Rc;
 use std::sync::OnceLock;
 use windows::Win32::{
@@ -17,19 +15,12 @@ use windows::core::{
 };
 use yy_ime_core::kana::{self, Candidate, Dictionary};
 
-static DICTIONARY: OnceLock<Option<Dictionary<Mmap>>> = OnceLock::new();
-const FILE_SHARE_READ: u32 = 1;
+static DICTIONARY: OnceLock<Option<Dictionary<Mapping>>> = OnceLock::new();
 
-fn dictionary() -> Option<&'static Dictionary<Mmap>> {
+fn dictionary() -> Option<&'static Dictionary<Mapping>> {
     DICTIONARY
         .get_or_init(|| {
-            // Deny writes and deletion while the read-only mapping is live.
-            let file = OpenOptions::new()
-                .read(true)
-                .share_mode(FILE_SHARE_READ)
-                .open(dictionary_path().ok()?)
-                .ok()?;
-            let map = unsafe { MmapOptions::new().map(&file) }.ok()?;
+            let map = Mapping::open(&dictionary_path().ok()?).ok()?;
             Dictionary::new(map).ok()
         })
         .as_ref()
