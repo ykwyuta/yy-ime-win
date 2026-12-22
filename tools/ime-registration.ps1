@@ -23,6 +23,9 @@ function Invoke-Registration($target, [bool]$remove) {
     $arguments = if ($remove) { "/s /u `"$dll`"" } else { "/s `"$dll`"" }
     $process = Start-Process -FilePath $target.Regsvr32 -ArgumentList $arguments -PassThru -Wait -WindowStyle Hidden
     if ($process.ExitCode -ne 0) {
+        if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) {
+            throw "DLL がなくなりました。Windows セキュリティの「保護の履歴」で隔離されていないか確認してください。$dll"
+        }
         throw "regsvr32 $($target.Architecture) が終了コード $($process.ExitCode) を返しました。"
     }
 }
